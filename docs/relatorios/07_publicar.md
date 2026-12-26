@@ -40,7 +40,7 @@ Para publicar:
 
 Em uma versão nova, mudar antes o número da versão em `python/pyproject.toml`.
 
-**Conferido depois de publicar:** em um ambiente virtual novo, `pip install priva` e `proteger()` gravaram `CPF [CPF]`. Não foi testado em outro computador.
+**Conferido depois de publicar:** em um ambiente virtual novo, `pip install priva` e `proteger()` gravaram `CPF [CPF]`. Para testar em máquina limpa sem ter outro computador, existe o workflow `testar-instalacao.yml`: instala os pacotes publicados em Windows e Linux novos, grava o primeiro log e falha se passar de 5 minutos. Ele mede a máquina, não o tempo de uma pessoa lendo o README.
 
 ## Quem fez o quê
 - Claude escreveu o código, os testes e os documentos.

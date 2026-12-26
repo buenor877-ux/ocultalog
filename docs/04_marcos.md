@@ -111,4 +111,5 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Publicação | O nome `Priva.Serilog` é reservado no nuget.org | **Resolvido:** o pacote se chama `PrivaSerilog` |
 | Publicação | O workflow do NuGet fica verde mesmo se um pacote for recusado como repetido (`--skip-duplicate`) | Conferir a página do pacote depois de publicar |
 | Publicação | Existe um produto da Microsoft chamado Priva, também de privacidade | Avaliar antes de divulgar o projeto |
+| Marco 7 | Instalação em computador limpo não tinha sido testada (não há outro computador) | Workflow `testar-instalacao.yml`, em máquinas novas do GitHub |
 | Marco 8 | O SonarCloud não analisava o C# | **Resolvido depois do Marco 9:** `sonarcloud.yml` usa o SonarScanner for .NET; o `sonar-project.properties` saiu |

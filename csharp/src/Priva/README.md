@@ -2,7 +2,7 @@
 
 Oculta dados pessoais brasileiros (CPF, CNPJ, e-mail, telefone e campos como `nome`) em um texto, **antes que ele seja gravado em um log**.
 
-Se você usa Serilog, instale o pacote [`Priva.Serilog`](https://www.nuget.org/packages/Priva.Serilog), que já traz este.
+Se você usa Serilog, instale o pacote [`PrivaSerilog`](https://www.nuget.org/packages/PrivaSerilog), que já traz este.
 
 ```csharp
 using Priva;

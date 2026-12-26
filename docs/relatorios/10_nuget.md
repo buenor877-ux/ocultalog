@@ -1,6 +1,6 @@
 # Relatório: preparação do pacote NuGet
 
-Feito em 25/12/2026 (branch `ajuste/pacote-nuget`). **Ainda não publicado.**
+Feito em 25/12/2026 (branch `ajuste/pacote-nuget`). **`Priva` 0.1.0 publicado em 26/12/2026.** O pacote do Serilog ainda falta.
 
 ## O que foi feito
 | Item | Onde |
@@ -23,6 +23,12 @@ Feito em 25/12/2026 (branch `ajuste/pacote-nuget`). **Ainda não publicado.**
 4. No GitHub, aba **Actions → Publicar no NuGet → Run workflow**, na `main`, uma vez só.
 
 A documentação da Microsoft não diz claramente se a política vale para um pacote que ainda não existe. Se o passo 4 falhar, nada é enviado e revemos.
+
+## O que aconteceu ao publicar
+- `Priva` foi aceito: https://www.nuget.org/packages/Priva
+- `Priva.Serilog` foi recusado. O workflow mostrou só "Conflict: já existe", e o envio pelo site mostrou o motivo: **o nome é reservado** (não diz por quem).
+- O pacote passou a se chamar **`PrivaSerilog`**. O namespace no código continua `Priva.Serilog`.
+- Cuidado com o workflow: por causa do `--skip-duplicate`, ele fica **verde mesmo quando o NuGet recusa**. Confira a página do pacote.
 
 ## Quem fez o quê
 - Claude escreveu a configuração, os textos e o workflow.

@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o C# ainda não está no NuGet. Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o núcleo em C# está no [NuGet](https://www.nuget.org/packages/Priva) (o pacote do Serilog, `PrivaSerilog`, ainda não). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell

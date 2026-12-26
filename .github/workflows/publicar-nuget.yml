@@ -1,4 +1,4 @@
-# Publica os pacotes Priva e Priva.Serilog no NuGet, sem chave guardada (Trusted Publishing).
+# Publica os pacotes Priva e PrivaSerilog no NuGet, sem chave guardada (Trusted Publishing).
 # Roda só quando alguém clica em "Run workflow", e só na main.
 name: Publicar no NuGet
 

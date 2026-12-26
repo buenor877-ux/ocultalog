@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <!-- O nome "Priva.Serilog" é reservado no nuget.org. O namespace no código continua Priva.Serilog. -->
+    <PackageId>PrivaSerilog</PackageId>
     <Description>Liga o Priva ao Serilog: oculta dados pessoais antes que o log seja gravado.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/buenor877-ux/priva</RepositoryUrl>

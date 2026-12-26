@@ -108,4 +108,7 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Publicação | Publicar no PyPI com token pelo terminal falhou várias vezes | **Resolvido:** workflow `publicar.yml`, sem token |
 | Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador | Rever antes de publicar o pacote NuGet |
 | Marco 8 | Expressões regulares do C# sem tempo limite (achado pelo SonarCloud) | **Resolvido:** limite de 2 segundos (ADR 0009) |
+| Publicação | O nome `Priva.Serilog` é reservado no nuget.org | **Resolvido:** o pacote se chama `PrivaSerilog` |
+| Publicação | O workflow do NuGet fica verde mesmo se um pacote for recusado como repetido (`--skip-duplicate`) | Conferir a página do pacote depois de publicar |
+| Publicação | Existe um produto da Microsoft chamado Priva, também de privacidade | Avaliar antes de divulgar o projeto |
 | Marco 8 | O SonarCloud não analisava o C# | **Resolvido depois do Marco 9:** `sonarcloud.yml` usa o SonarScanner for .NET; o `sonar-project.properties` saiu |

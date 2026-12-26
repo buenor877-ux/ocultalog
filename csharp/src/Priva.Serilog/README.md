@@ -1,9 +1,9 @@
-# Priva.Serilog
+# PrivaSerilog
 
 Liga o [Priva](https://www.nuget.org/packages/Priva) ao Serilog: CPF, CNPJ, e-mail, telefone e campos como `nome` são ocultados **antes que o log seja gravado**, inclusive o texto das exceções.
 
 ```powershell
-dotnet add package Priva.Serilog
+dotnet add package PrivaSerilog
 ```
 
 ```csharp

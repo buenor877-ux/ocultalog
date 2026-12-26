@@ -45,4 +45,4 @@ Fora de um ambiente instalado: `py -m uv run --project python priva-guard`.
 - Leonardo revisa, faz o commit, o pull request e o merge.
 
 ## Próximo
-Todos os marcos do plano foram feitos. O pacote Python (com o `priva-guard`) foi publicado no PyPI em 25/12/2026. Falta o NuGet.
+Todos os marcos do plano foram feitos. O pacote Python (com o `priva-guard`) foi publicado no PyPI em 25/12/2026. No NuGet, `Priva` e `PrivaSerilog` foram publicados em 26/12/2026.

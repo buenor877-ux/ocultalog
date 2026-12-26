@@ -1,6 +1,6 @@
-# Relatório: preparação do pacote NuGet
+# Relatório: publicação no NuGet
 
-Feito em 25/12/2026 (branch `ajuste/pacote-nuget`). **`Priva` 0.1.0 publicado em 26/12/2026.** O pacote do Serilog ainda falta.
+Feito em 25/12/2026 (branch `ajuste/pacote-nuget`). **Publicado em 26/12/2026** (versão 0.1.0): `Priva` e `PrivaSerilog`. Um projeto novo, baixando do nuget.org, gravou `Cadastrando [CPF]`.
 
 ## O que foi feito
 | Item | Onde |

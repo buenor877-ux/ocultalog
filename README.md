@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o núcleo em C# está no [NuGet](https://www.nuget.org/packages/Priva) (o pacote do Serilog, `PrivaSerilog`, ainda não). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o C# está no NuGet: [`Priva`](https://www.nuget.org/packages/Priva) e [`PrivaSerilog`](https://www.nuget.org/packages/PrivaSerilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell
@@ -33,6 +33,10 @@ proteger(liberar_campos=("numero_pedido",), ocultar_campos=("cartao",))
 Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python/exemplos/cadastro.py).
 
 ### C# e Serilog
+```powershell
+dotnet add package PrivaSerilog
+```
+
 ```csharp
 using Priva.Serilog;
 

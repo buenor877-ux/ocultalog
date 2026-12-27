@@ -55,7 +55,7 @@ jobs:
             /d:sonar.python.coverage.reportPaths=coverage.xml \
             /d:sonar.cs.opencover.reportsPaths="csharp/**/coverage.opencover.xml" \
             /d:sonar.test.inclusions="python/tests/**" \
-            /d:sonar.exclusions="casos/**,docs/**,python/exemplos/**,python/medicao/**,csharp/exemplos/**"
+            /d:sonar.exclusions="casos/**,docs/**,python/exemplos/**,python/medicao/**,csharp/exemplos/**,.github/teste-instalacao/**"
 
       - name: Compilar e testar o C# com cobertura
         if: env.SONAR_TOKEN != ''

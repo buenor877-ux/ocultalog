@@ -1,0 +1,64 @@
+# Instala os pacotes PUBLICADOS numa máquina nova e grava o primeiro log protegido (RNF02).
+# Cada execução do GitHub Actions começa numa máquina limpa.
+name: Testar instalação
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/testar-instalacao.yml"
+      - ".github/teste-instalacao/**"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5 # o critério: até 5 minutos
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12" # a versão mais antiga que o Priva aceita
+      - name: Instalar do PyPI e gravar o primeiro log
+        shell: bash
+        run: |
+          inicio=$(date +%s)
+          mkdir ../novo && cp .github/teste-instalacao/primeiro_log.py ../novo/ && cd ../novo
+          python -m venv venv
+          if [ -d venv/Scripts ]; then bin=venv/Scripts; else bin=venv/bin; fi
+          "$bin/python" -m pip install --no-cache-dir priva
+          "$bin/python" -X utf8 primeiro_log.py
+          "$bin/priva-guard" --help
+          echo "Python em $RUNNER_OS: $(( $(date +%s) - inicio )) segundos" >> "$GITHUB_STEP_SUMMARY"
+
+  csharp:
+    name: C# (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Instalar do NuGet e gravar o primeiro log
+        shell: bash
+        run: |
+          inicio=$(date +%s)
+          dotnet new console --output ../novo
+          cp .github/teste-instalacao/Program.cs ../novo/Program.cs
+          cd ../novo
+          dotnet add package PrivaSerilog
+          dotnet add package Serilog.Sinks.File
+          dotnet run
+          echo "C# em $RUNNER_OS: $(( $(date +%s) - inicio )) segundos" >> "$GITHUB_STEP_SUMMARY"

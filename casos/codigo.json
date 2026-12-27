@@ -13,6 +13,6 @@
     {"descricao": "o mesmo telefone com +55", "entrada": "+55 45 99999-0000", "esperado": "[TELEFONE:d665e9e5]"},
     {"descricao": "número com cara de CPF e dígito errado", "entrada": "11111111101", "esperado": "[NUMERO:b821ab18]"},
     {"descricao": "campo marcado não ganha código", "entrada": "nome: Maria Teste", "esperado": "nome: [OCULTO]"},
-    {"descricao": "a chave nunca aparece no log", "entrada": "PRIVA_CHAVE=chave-ficticia-so-para-testes-0001", "esperado": "PRIVA_CHAVE=[CHAVE]"}
+    {"descricao": "a chave nunca aparece no log", "entrada": "OCULTALOG_CHAVE=chave-ficticia-so-para-testes-0001", "esperado": "OCULTALOG_CHAVE=[CHAVE]"}
   ]
 }

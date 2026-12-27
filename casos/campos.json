@@ -1,5 +1,5 @@
 {
-  "sobre": "Campos marcados (RF06) e liberados (RF07). 'padrao' usa só os campos que o Priva oculta sozinho. 'com_opcoes' passa também ocultar_campos_extra e liberar_campos. Todos os dados são fictícios.",
+  "sobre": "Campos marcados (RF06) e liberados (RF07). 'padrao' usa só os campos que o OcultaLog oculta sozinho. 'com_opcoes' passa também ocultar_campos_extra e liberar_campos. Todos os dados são fictícios.",
   "padrao": [
     {
       "descricao": "RF06: nome com dois pontos",

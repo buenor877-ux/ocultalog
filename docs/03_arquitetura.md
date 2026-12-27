@@ -3,19 +3,19 @@
 ## Visão geral
 
 ```text
-seu programa → log monta a frase → priva-log → priva (núcleo) → arquivo
+seu programa → log monta a frase → ocultalog-log → ocultalog (núcleo) → arquivo
 ```
 
 ## As peças
 
 | Peça | O que faz | O que não faz |
 |---|---|---|
-| `priva` (núcleo) | recebe um texto e devolve o texto ocultado | não sabe o que é log |
-| `priva-log` | liga o núcleo ao `logging` do Python | não decide o que é dado pessoal |
-| `Priva.Serilog` | liga o núcleo em C# ao Serilog (depois do Python) | idem |
+| `ocultalog` (núcleo) | recebe um texto e devolve o texto ocultado | não sabe o que é log |
+| `ocultalog-log` | liga o núcleo ao `logging` do Python | não decide o que é dado pessoal |
+| `OcultaLog.Serilog` | liga o núcleo em C# ao Serilog (depois do Python) | idem |
 | arquivo de casos de teste | entradas e saídas esperadas, usadas por Python e C# | |
 
-`priva-guard` (`priva/guard.py`) confere o código e os arquivos de teste. Usa as mesmas regras do núcleo, mas age nos arquivos e não no log (ADR 0010).
+`ocultalog-guard` (`ocultalog/guard.py`) confere o código e os arquivos de teste. Usa as mesmas regras do núcleo, mas age nos arquivos e não no log (ADR 0010).
 
 ## Tecnologias
 
@@ -34,7 +34,7 @@ Sem banco de dados, tela, API, Docker ou IA: uma biblioteca precisa ser leve. Ru
 ## Fluxo de uma mensagem
 1. O programa pede o log: `logging.error("CPF %s não encontrado", cpf)`.
 2. O `logging` monta a frase, incluindo o texto da exceção, se houver.
-3. O `priva-log` entrega o texto ao núcleo.
+3. O `ocultalog-log` entrega o texto ao núcleo.
 4. O núcleo procura e troca os dados pessoais. Se há chave, gera o código.
 5. O texto ocultado é gravado.
 
@@ -50,7 +50,8 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0007. Regra de contexto e lista de campos](decisoes/0007-contexto-e-lista-de-campos.md)
 - [0008. Não completar a redação da Microsoft](decisoes/0008-redacao-da-microsoft.md)
 - [0009. Python e C# dão a mesma saída, com uma diferença conhecida](decisoes/0009-diferencas-entre-python-e-csharp.md)
-- [0010. priva-guard: procurar dado pessoal nos arquivos](decisoes/0010-priva-guard.md)
+- [0010. ocultalog-guard: procurar dado pessoal nos arquivos](decisoes/0010-priva-guard.md)
+- [0011. O projeto passa a se chamar OcultaLog](decisoes/0011-nome-ocultalog.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

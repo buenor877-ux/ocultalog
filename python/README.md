@@ -1,9 +1,9 @@
-# Priva
+# OcultaLog
 
 Oculta dados pessoais brasileiros (CPF, CNPJ, e-mail, telefone e campos como `nome`) **antes que sejam gravados nos logs**.
 
 ## O problema
-Programas gravam logs para investigar erros, e neles acabam indo CPF, e-mail e nome de clientes. Esses arquivos são copiados, enviados para outros serviços e guardados por meses. O Priva troca o dado antes da gravação.
+Programas gravam logs para investigar erros, e neles acabam indo CPF, e-mail e nome de clientes. Esses arquivos são copiados, enviados para outros serviços e guardados por meses. O OcultaLog troca o dado antes da gravação.
 
 ```text
 Antes:  Erro no cadastro do CPF 123.456.789-09
@@ -14,13 +14,13 @@ Depois: Erro no cadastro do CPF [CPF]
 Precisa de Python 3.12 ou mais novo.
 
 ```powershell
-py -m pip install priva
+py -m pip install ocultalog
 ```
 
 ## Primeiro log
 ```python
 import logging
-from priva.log import proteger
+from ocultalog.log import proteger
 
 logging.basicConfig(filename="sistema.log")
 proteger()  # depois de configurar o log
@@ -51,21 +51,21 @@ proteger(ocultar_campos=("cliente",), liberar_campos=("conta", "numero_pedido"))
 ```
 
 ## Código estável (opcional)
-Com a variável de ambiente `PRIVA_CHAVE` (32 caracteres ou mais), o mesmo dado vira sempre o mesmo código, como `[CPF:48a522a8]`. Sem ela, sai só `[CPF]`. A chave é um segredo: quem a tem consegue testar CPFs e descobrir qual gerou cada código.
+Com a variável de ambiente `OCULTALOG_CHAVE` (32 caracteres ou mais), o mesmo dado vira sempre o mesmo código, como `[CPF:48a522a8]`. Sem ela, sai só `[CPF]`. A chave é um segredo: quem a tem consegue testar CPFs e descobrir qual gerou cada código.
 
 ```powershell
 py -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-## priva-guard: barrar dado pessoal no código
+## ocultalog-guard: barrar dado pessoal no código
 O pacote também traz um comando que procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** de um repositório Git e barra o commit.
 
 ```powershell
-priva-guard                    # confere todos os arquivos do Git
-priva-guard --instalar-hook    # passa a conferir antes de cada commit
+ocultalog-guard                    # confere todos os arquivos do Git
+ocultalog-guard --instalar-hook    # passa a conferir antes de cada commit
 ```
 
-Para aceitar um dado de mentira, escreva `priva-guard: ok` em um comentário na linha, ou liste o arquivo em `.priva-guard`. Ele confere o texto linha por linha e não olha o histórico do Git.
+Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário na linha, ou liste o arquivo em `.ocultalog-guard`. Ele confere o texto linha por linha e não olha o histórico do Git.
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
@@ -80,4 +80,4 @@ Para aceitar um dado de mentira, escreva `priva-guard: ok` em um comentário na 
 Medida em um computador com Windows 11 e Python 3.14.7: cerca de 30 a 40 microssegundos por mensagem curta, e 0,7 milissegundo em uma mensagem de 2 mil caracteres. Em outro computador o número muda.
 
 ## Licença
-[MIT](https://github.com/buenor877-ux/priva/blob/main/LICENSE)
+[MIT](https://github.com/buenor877-ux/ocultalog/blob/main/LICENSE)

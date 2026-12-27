@@ -28,9 +28,9 @@ jobs:
           uv run --no-sync ruff format --check .
       - name: Testes
         run: uv run --no-sync pytest
-      - name: priva-guard (dado pessoal escrito nos arquivos do projeto)
+      - name: ocultalog-guard (dado pessoal escrito nos arquivos do projeto)
         working-directory: .
-        run: uv run --project python --no-sync python -m priva.guard
+        run: uv run --project python --no-sync python -m ocultalog.guard
 
   csharp:
     name: C#
@@ -44,4 +44,4 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Testes (os mesmos casos do Python, da pasta casos/)
-        run: dotnet test Priva.sln --configuration Release
+        run: dotnet test OcultaLog.sln --configuration Release

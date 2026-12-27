@@ -3,7 +3,7 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.cnpj import cnpj_valido, ocultar_cnpj
+from ocultalog.cnpj import cnpj_valido, ocultar_cnpj
 
 CASOS = carregar("cnpj")
 

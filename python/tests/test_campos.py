@@ -3,13 +3,13 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.campos import (
+from ocultalog.campos import (
     OCULTO,
     devolver_liberados,
     ocultar_campos,
     reservar_liberados,
 )
-from priva.nucleo import ocultar
+from ocultalog.nucleo import ocultar
 
 CASOS = carregar("campos")
 

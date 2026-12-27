@@ -7,9 +7,9 @@ import warnings
 import pytest
 from casos import carregar, descricao
 
-from priva.codigo import TAMANHO_MINIMO_DA_CHAVE, ler_chave, rotulo
-from priva.log import proteger
-from priva.nucleo import ocultar
+from ocultalog.codigo import TAMANHO_MINIMO_DA_CHAVE, ler_chave, rotulo
+from ocultalog.log import proteger
+from ocultalog.nucleo import ocultar
 
 CASOS = carregar("codigo")
 CHAVE = CASOS["chave_de_teste"]
@@ -17,7 +17,7 @@ CHAVE = CASOS["chave_de_teste"]
 
 @pytest.fixture
 def com_chave(monkeypatch):
-    monkeypatch.setenv("PRIVA_CHAVE", CHAVE)
+    monkeypatch.setenv("OCULTALOG_CHAVE", CHAVE)
 
 
 @pytest.mark.parametrize("caso", CASOS["com_chave"], ids=descricao)
@@ -38,18 +38,18 @@ def test_o_tipo_entra_na_conta():
 
 
 def test_chave_no_tamanho_minimo_e_aceita(monkeypatch):
-    monkeypatch.setenv("PRIVA_CHAVE", "a" * TAMANHO_MINIMO_DA_CHAVE)
+    monkeypatch.setenv("OCULTALOG_CHAVE", "a" * TAMANHO_MINIMO_DA_CHAVE)
     assert ler_chave() == "a" * TAMANHO_MINIMO_DA_CHAVE
 
 
 def test_chave_curta_e_recusada(monkeypatch):
-    monkeypatch.setenv("PRIVA_CHAVE", "a" * (TAMANHO_MINIMO_DA_CHAVE - 1))
+    monkeypatch.setenv("OCULTALOG_CHAVE", "a" * (TAMANHO_MINIMO_DA_CHAVE - 1))
     assert ler_chave() is None
     assert ocultar("123.456.789-09") == "[CPF]"
 
 
 def test_proteger_avisa_sobre_chave_curta_sem_mostrar_a_chave(monkeypatch):
-    monkeypatch.setenv("PRIVA_CHAVE", "segredo-curto")
+    monkeypatch.setenv("OCULTALOG_CHAVE", "segredo-curto")
     logger = logging.getLogger("teste.chave_curta")
     logger.handlers.clear()
 

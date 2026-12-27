@@ -3,8 +3,8 @@ import sys
 
 import pytest
 
-from priva import guard
-from priva.guard import (
+from ocultalog import guard
+from ocultalog.guard import (
     conferir,
     esta_ignorado,
     instalar_hook,
@@ -31,7 +31,7 @@ CNPJ = "11.222.333/0001-81"
         ('email = "a@servidor.test"', []),
         ('tel = "(45) 99999-0000"', ["TELEFONE"]),
         (f"{CPF} e maria@gmail.com", ["EMAIL", "CPF"]),
-        (f'cpf = "{CPF}"  # priva-guard: ok', []),  # linha aceita
+        (f'cpf = "{CPF}"  # ocultalog-guard: ok', []),  # linha aceita
         ("def somar(a, b): return a + b", []),
     ],
 )
@@ -46,7 +46,7 @@ def test_varrer_texto_diz_a_linha():
 
 def test_ler_ignorados(tmp_path):
     assert ler_ignorados(tmp_path) == []
-    (tmp_path / ".priva-guard").write_text("# comentário\n\ncasos/\n*.json\n", encoding="utf-8")
+    (tmp_path / ".ocultalog-guard").write_text("# comentário\n\ncasos/\n*.json\n", encoding="utf-8")
     assert ler_ignorados(tmp_path) == ["casos/", "*.json"]
 
 
@@ -88,7 +88,7 @@ def test_conferir_barra_cpf_em_arquivo_de_teste(tmp_path):
 def test_conferir_respeita_o_arquivo_de_ignorados(tmp_path):
     repo = preparar_repositorio(tmp_path)
     adicionar(repo, "casos/cpf.json", f'["{CPF}"]\n')
-    adicionar(repo, ".priva-guard", "casos/\n")
+    adicionar(repo, ".ocultalog-guard", "casos/\n")
 
     assert conferir(repo, []) == []
 
@@ -182,7 +182,7 @@ def test_hook_barra_o_commit_com_cpf(tmp_path, monkeypatch):
         ["git", "commit", "-q", "-m", "x"], cwd=repo, env=ambiente, capture_output=True, text=True
     )
     assert barrado.returncode != 0
-    assert "priva-guard" in barrado.stdout + barrado.stderr
+    assert "ocultalog-guard" in barrado.stdout + barrado.stderr
 
     adicionar(repo, "tests/test_a.py", "cpf = 'de mentira'\n")
     liberado = subprocess.run(
@@ -202,8 +202,8 @@ def test_instalar_hook_nao_sobrescreve_hook_de_outra_pessoa(tmp_path, monkeypatc
     assert "já existe" in capsys.readouterr().err
     assert hook.read_text(encoding="utf-8") == "#!/bin/sh\necho outro\n"
 
-    # um hook do próprio priva-guard pode ser refeito
-    hook.write_text("python -m priva.guard --staged\n", encoding="utf-8")
+    # um hook do próprio ocultalog-guard pode ser refeito
+    hook.write_text("python -m ocultalog.guard --staged\n", encoding="utf-8")
     assert instalar_hook(repo) == hook
 
 
@@ -218,7 +218,7 @@ def test_instalar_hook_fora_de_um_repositorio(tmp_path, monkeypatch, capsys):
 def test_executar_como_modulo(tmp_path):
     (tmp_path / "a.txt").write_text(CPF, encoding="utf-8")
     resultado = subprocess.run(
-        [sys.executable, "-m", "priva.guard", str(tmp_path / "a.txt")],
+        [sys.executable, "-m", "ocultalog.guard", str(tmp_path / "a.txt")],
         capture_output=True,
         text=True,
     )

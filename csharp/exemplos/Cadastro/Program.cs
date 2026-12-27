@@ -7,14 +7,14 @@
 // e o número do pedido continua visível, porque foi liberado.
 // Todos os dados são fictícios.
 
-using Priva.Serilog;
+using OcultaLog.Serilog;
 using Serilog;
 using Serilog.Core;
 
 string caminhoDoLog = args.Length > 0 ? args[0] : "cadastro.log";
 
-// O Priva entra no lugar do formatador da saída. O número do pedido não é dado pessoal: liberado (RF07).
-var formatador = PrivaTextFormatter.ComTemplate(
+// O OcultaLog entra no lugar do formatador da saída. O número do pedido não é dado pessoal: liberado (RF07).
+var formatador = OcultaLogTextFormatter.ComTemplate(
     "{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3} {Message:lj}{NewLine}{Exception}",
     liberarCampos: ["numero_pedido"]);
 

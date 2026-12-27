@@ -11,7 +11,7 @@ Todos os dados são fictícios.
 import logging
 import sys
 
-from priva.log import proteger
+from ocultalog.log import proteger
 
 log = logging.getLogger("cadastro")
 

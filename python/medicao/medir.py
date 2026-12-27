@@ -1,4 +1,4 @@
-"""Mede o custo do Priva: lentidão (RNF03) e alterações em linhas sem dado pessoal.
+"""Mede o custo do OcultaLog: lentidão (RNF03) e alterações em linhas sem dado pessoal.
 
 Rodar (dentro da pasta python):
     py -m uv run python medicao/medir.py
@@ -11,7 +11,7 @@ import platform
 import timeit
 from pathlib import Path
 
-from priva.nucleo import ocultar
+from ocultalog.nucleo import ocultar
 
 AMOSTRA = Path(__file__).with_name("amostra_sem_dados.txt")
 

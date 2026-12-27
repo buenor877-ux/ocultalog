@@ -1,9 +1,9 @@
 // Primeiro log protegido, usando o pacote baixado do NuGet.
-using Priva.Serilog;
+using OcultaLog.Serilog;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
-    .WriteTo.File(PrivaTextFormatter.ComTemplate("{Message:lj}{NewLine}{Exception}"), "sistema.log")
+    .WriteTo.File(OcultaLogTextFormatter.ComTemplate("{Message:lj}{NewLine}{Exception}"), "sistema.log")
     .CreateLogger();
 Log.Error("CPF {Cpf} não encontrado", "123.456.789-09");
 Log.CloseAndFlush();

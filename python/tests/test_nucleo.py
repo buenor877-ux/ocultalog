@@ -3,7 +3,7 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.nucleo import ocultar
+from ocultalog.nucleo import ocultar
 
 GERAL = carregar("geral")
 CASOS_DE_CADA_TIPO = [

@@ -3,7 +3,7 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.emails import ocultar_email
+from ocultalog.emails import ocultar_email
 
 CASOS = carregar("email")
 

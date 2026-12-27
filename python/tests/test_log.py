@@ -1,12 +1,12 @@
-"""Testes do encaixe no logging (priva.log): RF09 e RF10."""
+"""Testes do encaixe no logging (ocultalog.log): RF09 e RF10."""
 
 import io
 import logging
 
 import pytest
 
-import priva.log
-from priva.log import FALHA_AO_OCULTAR, FormatadorPriva, proteger
+import ocultalog.log
+from ocultalog.log import FALHA_AO_OCULTAR, FormatadorOcultaLog, proteger
 
 
 @pytest.fixture
@@ -52,7 +52,7 @@ def test_oculta_campos_extras_do_formato(logger_de_teste):
 
 
 def test_oculta_o_texto_do_erro(logger_de_teste):
-    """RF09: o texto da exceção também passa pelo Priva."""
+    """RF09: o texto da exceção também passa pelo OcultaLog."""
     logger, saida = logger_de_teste
     proteger(logger)
 
@@ -74,7 +74,7 @@ def test_falha_ao_ocultar_nao_grava_o_original(logger_de_teste, monkeypatch):
     def nucleo_quebrado(texto):
         raise RuntimeError("defeito")
 
-    monkeypatch.setattr(priva.log, "ocultar", nucleo_quebrado)
+    monkeypatch.setattr(ocultalog.log, "ocultar", nucleo_quebrado)
     logger.error("CPF %s", "123.456.789-09")
 
     assert saida.getvalue() == f"{FALHA_AO_OCULTAR}\n"
@@ -106,7 +106,7 @@ def test_logger_sem_saida_ganha_uma_protegida():
 
     proteger(logger)
 
-    assert isinstance(logger.handlers[0].formatter, FormatadorPriva)
+    assert isinstance(logger.handlers[0].formatter, FormatadorOcultaLog)
     logger.handlers.clear()
 
 
@@ -115,7 +115,7 @@ def test_sem_logger_protege_o_principal(monkeypatch):
     monkeypatch.setattr(principal, "handlers", [logging.StreamHandler(io.StringIO())])
 
     assert proteger() is principal
-    assert isinstance(principal.handlers[0].formatter, FormatadorPriva)
+    assert isinstance(principal.handlers[0].formatter, FormatadorOcultaLog)
 
 
 def test_oculta_campo_marcado_no_log(logger_de_teste):
@@ -156,7 +156,7 @@ def test_chamar_proteger_de_novo_soma_os_campos(logger_de_teste):
     logger.info("numero_pedido: 12345678901 cartao: 4111")
 
     assert saida.getvalue() == "numero_pedido: 12345678901 cartao: [OCULTO]\n"
-    assert isinstance(logger.handlers[0].formatter, FormatadorPriva)
+    assert isinstance(logger.handlers[0].formatter, FormatadorOcultaLog)
 
 
 def test_proteger_sem_campos_nao_apaga_o_que_ja_estava(logger_de_teste):

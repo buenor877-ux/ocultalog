@@ -35,7 +35,7 @@ Gerar um código com chave já existe. O espaço que não encontramos preenchido
 
 > **Pronto para log, em Python e C#, com o mesmo código para o mesmo dado nos dois.**
 
-## O que o Priva NÃO é (versão 1)
+## O que o OcultaLog NÃO é (versão 1)
 - Não guarda senhas nem chaves de API.
 - Não criptografa banco de dados.
 - Não encontra sozinho informação em texto livre, como um diagnóstico (só em campo marcado).

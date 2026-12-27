@@ -3,7 +3,7 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.cpf import cpf_valido, ocultar_cpf
+from ocultalog.cpf import cpf_valido, ocultar_cpf
 
 CASOS = carregar("cpf")
 

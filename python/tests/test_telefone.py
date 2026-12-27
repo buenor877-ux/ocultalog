@@ -3,7 +3,7 @@
 import pytest
 from casos import carregar, descricao
 
-from priva.telefone import ocultar_telefone
+from ocultalog.telefone import ocultar_telefone
 
 CASOS = carregar("telefone")
 

@@ -1,7 +1,7 @@
 # Primeiro log protegido, como no README, usando o pacote baixado do PyPI.
 import logging
 
-from priva.log import proteger
+from ocultalog.log import proteger
 
 logging.basicConfig(filename="sistema.log")
 proteger()

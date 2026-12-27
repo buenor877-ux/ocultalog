@@ -40,7 +40,7 @@ jobs:
         if: env.SONAR_TOKEN != ''
         run: |
           uv sync --locked --no-build --project python
-          uv run --no-sync --project python pytest python --cov=priva --cov-config=python/pyproject.toml --cov-report=xml:coverage.xml
+          uv run --no-sync --project python pytest python --cov=ocultalog --cov-config=python/pyproject.toml --cov-report=xml:coverage.xml
 
       - name: Iniciar a análise
         if: env.SONAR_TOKEN != ''
@@ -59,7 +59,7 @@ jobs:
 
       - name: Compilar e testar o C# com cobertura
         if: env.SONAR_TOKEN != ''
-        run: dotnet test csharp/Priva.sln --configuration Release --collect:"XPlat Code Coverage;Format=opencover"
+        run: dotnet test csharp/OcultaLog.sln --configuration Release --collect:"XPlat Code Coverage;Format=opencover"
 
       - name: Enviar a análise
         if: env.SONAR_TOKEN != ''

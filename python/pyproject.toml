@@ -1,5 +1,5 @@
 [project]
-name = "priva"
+name = "ocultalog"
 version = "0.1.0"
 description = "Oculta dados pessoais brasileiros antes que sejam gravados nos logs"
 requires-python = ">=3.12"
@@ -17,10 +17,10 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-priva-guard = "priva.guard:main"
+ocultalog-guard = "ocultalog.guard:main"
 
 [project.urls]
-Repository = "https://github.com/buenor877-ux/priva"
+Repository = "https://github.com/buenor877-ux/ocultalog"
 
 [dependency-groups]
 dev = [
@@ -38,7 +38,7 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.coverage.run]
-source = ["priva"]
+source = ["ocultalog"]
 relative_files = true
 
 [tool.ruff]

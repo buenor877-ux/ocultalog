@@ -4,7 +4,7 @@ Aprovados em 12/12/2026. Todos os exemplos usam dados fictícios.
 
 ## Requisitos funcionais
 
-| Nº | O Priva... | Entrada | Saída |
+| Nº | O OcultaLog... | Entrada | Saída |
 |---|---|---|---|
 | RF01 | oculta CPF com pontos e traço | `123.456.789-09` | `[CPF]` |
 | RF02 | oculta 11 números seguidos ou com espaços: `[CPF]` se o dígito verificador bate, `[NUMERO]` se não bate | `11111111101` | `[NUMERO]` |

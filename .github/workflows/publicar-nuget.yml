@@ -1,4 +1,4 @@
-# Publica os pacotes Priva e PrivaSerilog no NuGet, sem chave guardada (Trusted Publishing).
+# Publica os pacotes OcultaLog e OcultaLog.Serilog no NuGet, sem chave guardada (Trusted Publishing).
 # Roda só quando alguém clica em "Run workflow", e só na main.
 name: Publicar no NuGet
 
@@ -23,9 +23,9 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Testes antes de publicar
-        run: dotnet test csharp/Priva.sln --configuration Release
+        run: dotnet test csharp/OcultaLog.sln --configuration Release
       - name: Montar os pacotes
-        run: dotnet pack csharp/Priva.sln --configuration Release --output artifacts
+        run: dotnet pack csharp/OcultaLog.sln --configuration Release --output artifacts
       - name: Entrar no NuGet (chave temporária)
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         id: login

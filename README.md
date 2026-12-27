@@ -1,21 +1,21 @@
-# Priva
+# OcultaLog
 
-[![CI](https://github.com/buenor877-ux/priva/actions/workflows/ci.yml/badge.svg)](https://github.com/buenor877-ux/priva/actions/workflows/ci.yml)
+[![CI](https://github.com/buenor877-ux/ocultalog/actions/workflows/ci.yml/badge.svg)](https://github.com/buenor877-ux/ocultalog/actions/workflows/ci.yml)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=buenor877-ux_priva&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=buenor877-ux_priva)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=buenor877-ux_priva&metric=coverage)](https://sonarcloud.io/summary/new_code?id=buenor877-ux_priva)
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o C# está no NuGet: [`Priva`](https://www.nuget.org/packages/Priva) e [`PrivaSerilog`](https://www.nuget.org/packages/PrivaSerilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell
-py -m pip install priva
+py -m pip install ocultalog
 ```
 
 ```python
 import logging
-from priva.log import proteger
+from ocultalog.log import proteger
 
 logging.basicConfig(filename="sistema.log")
 proteger()  # depois de configurar o log
@@ -34,29 +34,29 @@ Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python
 
 ### C# e Serilog
 ```powershell
-dotnet add package PrivaSerilog
+dotnet add package OcultaLog.Serilog
 ```
 
 ```csharp
-using Priva.Serilog;
+using OcultaLog.Serilog;
 
 Log.Logger = new LoggerConfiguration()
-    .WriteTo.File(PrivaTextFormatter.ComTemplate("{Message:lj}{NewLine}{Exception}"), "sistema.log")
+    .WriteTo.File(OcultaLogTextFormatter.ComTemplate("{Message:lj}{NewLine}{Exception}"), "sistema.log")
     .CreateLogger();
 ```
 
 Exemplo completo: [`csharp/exemplos/Cadastro`](csharp/exemplos/Cadastro/Program.cs). O C# usa os mesmos arquivos de [`casos/`](casos), e dá a mesma saída que o Python ([ADR 0009](docs/decisoes/0009-diferencas-entre-python-e-csharp.md)).
 
-### priva-guard: barrar dado pessoal no código
+### ocultalog-guard: barrar dado pessoal no código
 Procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** (por exemplo, um CPF de verdade colado em um teste) e barra o commit. Funciona em qualquer projeto, de qualquer linguagem.
 
 ```powershell
-priva-guard                    # confere todos os arquivos do Git
-priva-guard --staged           # confere só o que vai para o commit
-priva-guard --instalar-hook    # cria o pre-commit do Git
+ocultalog-guard                    # confere todos os arquivos do Git
+ocultalog-guard --staged           # confere só o que vai para o commit
+ocultalog-guard --instalar-hook    # cria o pre-commit do Git
 ```
 
-O valor achado nunca é mostrado, só `arquivo:linha: TIPO`. Para dado de mentira: escreva `priva-guard: ok` em um comentário da linha, ou liste o arquivo em `.priva-guard`. Veja o [ADR 0010](docs/decisoes/0010-priva-guard.md).
+O valor achado nunca é mostrado, só `arquivo:linha: TIPO`. Para dado de mentira: escreva `ocultalog-guard: ok` em um comentário da linha, ou liste o arquivo em `.ocultalog-guard`. Veja o [ADR 0010](docs/decisoes/0010-priva-guard.md).
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.
@@ -66,7 +66,7 @@ Antes:  Erro no cadastro do CPF 123.456.789-09
 Depois: Erro no cadastro do CPF [CPF:48a522a8]
 ```
 
-Sem a variável de ambiente `PRIVA_CHAVE` (32 caracteres ou mais), sai só `[CPF]`. Veja o [ADR 0006](docs/decisoes/0006-calculo-do-codigo.md).
+Sem a variável de ambiente `OCULTALOG_CHAVE` (32 caracteres ou mais), sai só `[CPF]`. Veja o [ADR 0006](docs/decisoes/0006-calculo-do-codigo.md).
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
@@ -90,7 +90,7 @@ py -m uv run --project python python -m pytest python
 ```
 
 ```powershell
-dotnet test csharp/Priva.sln
+dotnet test csharp/OcultaLog.sln
 ```
 
 ## Licença

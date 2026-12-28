@@ -22,6 +22,9 @@ public static class Campos
         "nome_mae", "nome_pai", "rg", "data_nascimento", "endereco", "endereço", "cartao", "cartão",
         // nomes em inglês
         "full_name", "first_name", "last_name", "surname", "birth_date", "diagnosis", "card_number",
+        // segredos: dão acesso ao sistema se vazarem (ADR 0012)
+        "senha", "password", "passwd", "pwd", "secret", "client_secret", "token", "access_token",
+        "refresh_token", "api_key", "apikey", "api-key", "authorization",
     ];
 
     // Marcadores que guardam o lugar de um valor liberado enquanto o núcleo procura dados.
@@ -44,9 +47,11 @@ public static class Campos
             .Order(StringComparer.Ordinal)
             .ToArray();
 
-    private static Regex ProcuraCampo(string[] nomes, string valorSolto)
+    private static Regex ProcuraCampo(string[] nomes, string valorSolto, bool comEstrutura = false)
     {
-        string chave = string.Join("\u0001", nomes) + "\u0002" + valorSolto;
+        string chave = string.Join("\u0001", nomes) + "\u0002" + valorSolto + "\u0002" + comEstrutura;
+        // um valor que começa por { [ ou ( é uma estrutura, ocultada inteira
+        string estrutura = comEstrutura ? @"|(?<estrutura>[{\[(])" : "";
         return Cache.GetOrAdd(chave, _ =>
         {
             string alternativas = string.Join("|", nomes.OrderByDescending(n => n.Length).Select(Regex.Escape));
@@ -55,9 +60,51 @@ public static class Campos
                 $@"(?<prefixo>(?<![\p{{L}}\p{{N}}_])(?:{alternativas})[""']?[ \t]*[:=][ \t]*)"
                 // valor entre aspas (aceita \' dentro) ou solto
                 + @"(?:(?<aspa>[""'])(?<entre_aspas>(?:\\.|(?!\k<aspa>)[^\\])*)\k<aspa>"
+                + estrutura
                 + $"|(?<solto>{valorSolto}))",
                 RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, Tempo.Limite);
         });
+    }
+
+    // Posição logo depois do fechamento da estrutura aberta em texto[inicio].
+    // Sem fechamento, devolve o fim do texto: oculta a mais, nunca a menos.
+    private static int FimDaEstrutura(string texto, int inicio)
+    {
+        var esperados = new Stack<char>();
+        char aspa = '\0';
+        for (int posicao = inicio; posicao < texto.Length; posicao++)
+        {
+            char caractere = texto[posicao];
+            if (aspa != '\0')
+            {
+                if (caractere == '\\')
+                {
+                    posicao++; // pula o caractere escapado
+                }
+                else if (caractere == aspa)
+                {
+                    aspa = '\0';
+                }
+            }
+            else if (caractere is '"' or '\'' && "{[(:=, \t\r\n".Contains(texto[posicao - 1]))
+            {
+                aspa = caractere; // apóstrofo no meio de uma palavra (D'Arc) não abre aspas
+            }
+            else if (caractere is '{' or '[' or '(')
+            {
+                esperados.Push(caractere == '{' ? '}' : caractere == '[' ? ']' : ')');
+            }
+            else if (esperados.Count > 0 && caractere == esperados.Peek())
+            {
+                esperados.Pop();
+                if (esperados.Count == 0)
+                {
+                    return posicao + 1;
+                }
+            }
+        }
+
+        return texto.Length;
     }
 
     /// <summary>Troca o valor de cada campo marcado por [OCULTO] (RF06).</summary>
@@ -69,19 +116,32 @@ public static class Campos
             return texto;
         }
 
-        return ProcuraCampo(normalizados, ValorSoltoMarcado).Replace(texto, achado =>
+        Regex procura = ProcuraCampo(normalizados, ValorSoltoMarcado, comEstrutura: true);
+        var resultado = new StringBuilder();
+        int copiado = 0; // até onde o texto original já foi para o resultado
+        for (Match achado = procura.Match(texto); achado.Success; achado = procura.Match(texto, copiado))
         {
-            string prefixo = achado.Groups["prefixo"].Value;
+            resultado.Append(texto, copiado, achado.Index - copiado).Append(achado.Groups["prefixo"].Value);
+            copiado = achado.Index + achado.Length;
             if (achado.Groups["aspa"].Success)
             {
                 string aspa = achado.Groups["aspa"].Value;
-                return $"{prefixo}{aspa}{Oculto}{aspa}";
+                resultado.Append(aspa).Append(Oculto).Append(aspa);
             }
+            else if (achado.Groups["estrutura"].Success)
+            {
+                resultado.Append(Oculto);
+                copiado = FimDaEstrutura(texto, achado.Groups["estrutura"].Index);
+            }
+            else
+            {
+                // espaços no fim do valor não fazem parte dele
+                string valor = achado.Groups["solto"].Value;
+                resultado.Append(Oculto).Append(valor[valor.TrimEnd().Length..]);
+            }
+        }
 
-            // espaços no fim do valor não fazem parte dele
-            string valor = achado.Groups["solto"].Value;
-            return prefixo + Oculto + valor[valor.TrimEnd().Length..];
-        });
+        return resultado.Append(texto, copiado, texto.Length - copiado).ToString();
     }
 
     /// <summary>

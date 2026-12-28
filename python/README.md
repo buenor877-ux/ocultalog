@@ -1,6 +1,6 @@
 # OcultaLog
 
-Oculta dados pessoais brasileiros (CPF, CNPJ, e-mail, telefone e campos como `nome`) **antes que sejam gravados nos logs**.
+Oculta dados pessoais brasileiros e segredos (CPF, CNPJ, e-mail, telefone, cartão, tokens e campos como `nome` e `senha`) **antes que sejam gravados nos logs**.
 
 ## O problema
 Programas gravam logs para investigar erros, e neles acabam indo CPF, e-mail e nome de clientes. Esses arquivos são copiados, enviados para outros serviços e guardados por meses. O OcultaLog troca o dado antes da gravação.
@@ -31,6 +31,13 @@ logging.error("CPF %s não encontrado", "123.456.789-09")
 
 Saídas de log adicionadas **depois** do `proteger()` ficam sem proteção.
 
+## Achados no meio do texto
+| O quê | Vira | Condição |
+|---|---|---|
+| CPF, CNPJ, e-mail, telefone | `[CPF]`, `[CNPJ]`, `[EMAIL]`, `[TELEFONE]` | |
+| Cartão | `[CARTAO]` | 15 ou 16 números, começo de bandeira e dígito verificador certo |
+| Token | `[TOKEN]` | JWT (`eyJ...`) ou `Bearer` seguido de 16 caracteres ou mais |
+
 ## Campos ocultados pelo nome
 O valor vira `[OCULTO]` quando vem depois de um destes nomes e de `:` ou `=`:
 
@@ -41,6 +48,9 @@ O valor vira `[OCULTO]` quando vem depois de um destes nomes e de `:` ou `=`:
 | Endereço | `endereco`, `endereço` |
 | Saúde | `diagnostico`, `diagnóstico`, `diagnosis` |
 | Banco | `agencia`, `agência`, `conta`, `chave_pix`, `cartao`, `cartão`, `card_number` |
+| Segredos | `senha`, `password`, `passwd`, `pwd`, `secret`, `client_secret`, `token`, `access_token`, `refresh_token`, `api_key`, `apikey`, `api-key`, `authorization` |
+
+Quando o valor é uma estrutura (`endereco: {...}`, `nome: [...]`), ela é ocultada inteira. Se não fechar, tudo o que vem depois é ocultado.
 
 **Só esses.** Um campo com outro nome (por exemplo `cliente`) não é ocultado. `name` e `address` ficam de fora de propósito, porque são comuns em logs que não falam de pessoas: em um programa em inglês, marque-os com `ocultar_campos=("name", "address")`.
 
@@ -71,7 +81,10 @@ Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
 - Não encontra nome ou diagnóstico em texto livre (`Cliente Maria não encontrada`).
 - Valor sem aspas e com vírgula deixa o resto à mostra (`nome: Silva, Maria`).
-- Campo que contém outra estrutura (`endereco: {'rua': ..., 'numero': ...}`) só é ocultado até a primeira vírgula.
+- Senha sem aspas e com vírgula ou `;` deixa o resto à mostra (`senha=abc,123`).
+- Um nome diferente dos da lista (`db_senha`, `minha_senha`) não é reconhecido, e outros formatos de chave e token também não.
+- Um dígito colado antes ou depois de um CPF faz o número ser tratado como outro, maior, e ele não é ocultado.
+- Um número qualquer de 15 ou 16 algarismos pode, por acaso, passar na conta de cartão e ser ocultado.
 - Oculta a mais de propósito: `nome: relatorio.csv` e qualquer 11 números seguidos também somem.
 - CNPJ com letras e dígito errado, e telefone fixo sem DDD, só são ocultados com a palavra antes (`cnpj`, `telefone`, `tel`, `fone`, `celular`, `phone`).
 - O mesmo telefone sem DDD, ou só com números, ganha um código diferente.

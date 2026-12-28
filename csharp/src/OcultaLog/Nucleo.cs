@@ -7,11 +7,11 @@ public static class Nucleo
     // para um tipo não cortar um pedaço de outro.
     private static readonly Func<string, string?, string>[] Ordem =
     [
-        Emails.Ocultar, Cnpj.Ocultar, Cpf.Ocultar, Telefone.Ocultar,
+        Tokens.Ocultar, Emails.Ocultar, Cnpj.Ocultar, Cartao.Ocultar, Cpf.Ocultar, Telefone.Ocultar,
     ];
 
     /// <summary>
-    /// Oculta campos marcados, e-mail, CNPJ, CPF e telefone (ADR 0004, 0005 e 0007).
+    /// Oculta campos marcados, token, e-mail, CNPJ, cartão, CPF e telefone (ADR 0004, 0005, 0007 e 0012).
     /// Com OCULTALOG_CHAVE no ambiente, e-mail, CNPJ, CPF e telefone ganham um código (ADR 0006).
     /// </summary>
     /// <param name="texto">O texto a proteger.</param>

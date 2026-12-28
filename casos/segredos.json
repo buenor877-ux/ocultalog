@@ -1,0 +1,118 @@
+{
+  "sobre": "Segredos, cartão, campo com estrutura e textos longos (0.2.0, ADR 0012). Todos os dados são fictícios.",
+  "ocultar": [
+    {
+      "descricao": "senha com igual",
+      "entrada": "senha=abc123",
+      "esperado": "senha=[OCULTO]"
+    },
+    {
+      "descricao": "password em JSON",
+      "entrada": "{\"password\": \"abc123\"}",
+      "esperado": "{\"password\": \"[OCULTO]\"}"
+    },
+    {
+      "descricao": "token com dois pontos",
+      "entrada": "token: chave-de-teste-123",
+      "esperado": "token: [OCULTO]"
+    },
+    {
+      "descricao": "cabeçalho Authorization inteiro",
+      "entrada": "Authorization: Bearer abcdefgh12345678",
+      "esperado": "Authorization: [OCULTO]"
+    },
+    {
+      "descricao": "api_key",
+      "entrada": "api_key=abc123, pedido 7",
+      "esperado": "api_key=[OCULTO], pedido 7"
+    },
+    {
+      "descricao": "Bearer solto",
+      "entrada": "enviado Bearer abcdefgh12345678 ao servidor",
+      "esperado": "enviado Bearer [TOKEN] ao servidor"
+    },
+    {
+      "descricao": "JWT solto",
+      "entrada": "falhou com eyJhbGciOi.eyJzdWIiOiIx.assinatura ontem",
+      "esperado": "falhou com [TOKEN] ontem"
+    },
+    {
+      "descricao": "cartão em grupos com espaço",
+      "entrada": "cartao 4111 1111 1111 1111 recusado",
+      "esperado": "cartao [CARTAO] recusado"
+    },
+    {
+      "descricao": "cartão junto",
+      "entrada": "pago com 4111111111111111.",
+      "esperado": "pago com [CARTAO]."
+    },
+    {
+      "descricao": "cartão com traços",
+      "entrada": "5555-5555-5555-4444",
+      "esperado": "[CARTAO]"
+    },
+    {
+      "descricao": "American Express",
+      "entrada": "usou 3782 822463 10005",
+      "esperado": "usou [CARTAO]"
+    },
+    {
+      "descricao": "campo com dicionário",
+      "entrada": "endereco: {'rua': 'A', 'numero': '10'}, pedido 7",
+      "esperado": "endereco: [OCULTO], pedido 7"
+    },
+    {
+      "descricao": "campo com lista em JSON",
+      "entrada": "{\"nome\": [\"Maria\", \"Silva\"], \"idade\": 30}",
+      "esperado": "{\"nome\": [OCULTO], \"idade\": 30}"
+    },
+    {
+      "descricao": "campo com estruturas uma dentro da outra",
+      "entrada": "endereco={'a': {'b': [1, 2]}} fim",
+      "esperado": "endereco=[OCULTO] fim"
+    },
+    {
+      "descricao": "fechamento dentro das aspas não encerra",
+      "entrada": "endereco: {'rua': 'A}', 'n': 'Maria'} fim",
+      "esperado": "endereco: [OCULTO] fim"
+    },
+    {
+      "descricao": "apóstrofo não abre aspas",
+      "entrada": "nome: (Joana D'Arc) fim",
+      "esperado": "nome: [OCULTO] fim"
+    },
+    {
+      "descricao": "estrutura sem fechar oculta até o fim",
+      "entrada": "endereco: {'rua': 'A', 'n': '1",
+      "esperado": "endereco: [OCULTO]"
+    },
+    {
+      "descricao": "campo já oculto não muda",
+      "entrada": "nome: [OCULTO]",
+      "esperado": "nome: [OCULTO]"
+    },
+    {
+      "descricao": "e-mail colado depois de outro",
+      "entrada": "a@exemplo.com%b@exemplo.com",
+      "esperado": "[EMAIL][EMAIL]"
+    }
+  ],
+  "alarme_falso": [
+    {
+      "descricao": "Bearer seguido de palavra comum",
+      "entrada": "usa Bearer authentication"
+    },
+    {
+      "descricao": "16 números sem a conta do cartão",
+      "entrada": "protocolo 4111 1111 1111 1112"
+    },
+    {
+      "descricao": "16 números sem começo de bandeira",
+      "entrada": "lote 1111 1111 1111 1117"
+    },
+    {
+      "descricao": "a palavra senha sem valor",
+      "entrada": "a senha expirou"
+    }
+  ]
+}

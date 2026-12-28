@@ -1,6 +1,6 @@
 [project]
 name = "ocultalog"
-version = "0.1.0"
+version = "0.2.0"
 description = "Oculta dados pessoais brasileiros antes que sejam gravados nos logs"
 requires-python = ">=3.12"
 readme = "README.md"
@@ -24,6 +24,7 @@ Repository = "https://github.com/buenor877-ux/ocultalog"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6",
     "pytest>=8",
     "pytest-cov>=5",
     "ruff>=0.6",

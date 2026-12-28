@@ -83,6 +83,15 @@ As semanas são estimativas.
 
 **Pronto quando:** um commit com CPF em um arquivo de teste é barrado.
 
+## Versão 0.2.0. Segredos, cartão e textos longos
+- [x] Corrigir o travamento com textos longos (ADR 0012)
+- [x] Ocultar senhas, tokens e cartão
+- [x] Ocultar campo com estrutura inteiro
+- [x] Testes gerados com Hypothesis
+- [ ] Publicar no PyPI e no NuGet
+
+**Pronto quando:** um texto de 100 mil caracteres é processado em menos de 2 segundos, e Python e C# passam nos casos de `casos/segredos.json`.
+
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
 
@@ -98,7 +107,7 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | **Resolvido no Marco 8** (ADR 0009) |
 | Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | **Registrado como limite no README** |
 | Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | **Explicado no README (Marco 7)** |
-| Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | Limite no README; rever antes da versão 1.0 |
+| Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | **Resolvido na 0.2.0** (ADR 0012) |
 | Marco 7 (ADR 0007) | `name` e `address` ocultavam muito em logs que não falam de pessoas | **Resolvido:** saíram da lista padrão |
 | Marco 8 (ADR 0009) | Dígitos fora do plano básico do Unicode (`𝟎`) contam como número no Python e não no C# | Diferença conhecida; não afeta números brasileiros |
 | Marco 9 (ADR 0010) | O guard só confere arquivos de texto, linha por linha: dado dividido em duas linhas, escrito por extenso ou dentro de arquivo binário/zip não é achado | Limite no README |
@@ -106,10 +115,14 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 9 (ADR 0010) | O próprio Priva precisa listar suas pastas de exemplo em `.priva-guard`, então o guard confere pouco do repositório | Aceito: o dado aqui é de mentira |
 | Marco 9 (ADR 0010) | O guard em C# não existe; ele confere qualquer arquivo, mas só se instala pelo pacote Python | Rever junto com o NuGet |
 | Publicação | Publicar no PyPI com token pelo terminal falhou várias vezes | **Resolvido:** workflow `publicar.yml`, sem token |
-| Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador | Rever antes de publicar o pacote NuGet |
+| Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador | Publicado assim; limite no README do pacote |
 | Marco 8 | Expressões regulares do C# sem tempo limite (achado pelo SonarCloud) | **Resolvido:** limite de 2 segundos (ADR 0009) |
 | Publicação | O nome `Priva.Serilog` é reservado no nuget.org | **Resolvido:** o pacote se chama `PrivaSerilog` |
 | Publicação | O workflow do NuGet fica verde mesmo se um pacote for recusado como repetido (`--skip-duplicate`) | Conferir a página do pacote depois de publicar |
 | Publicação | Existe um produto da Microsoft chamado Priva, também de privacidade | **Resolvido:** o projeto passa a se chamar OcultaLog (ADR 0011) |
 | Marco 7 | Instalação em computador limpo não tinha sido testada (não há outro computador) | Workflow `testar-instalacao.yml`, em máquinas novas do GitHub |
 | Marco 8 | O SonarCloud não analisava o C# | **Resolvido depois do Marco 9:** `sonarcloud.yml` usa o SonarScanner for .NET; o `sonar-project.properties` saiu |
+| Depois da 0.1.0 | Texto longo sem espaços travava o motor: a busca de e-mail crescia com o quadrado do tamanho | **Resolvido na 0.2.0** (ADR 0012) |
+| Depois da 0.1.0 | Senhas, tokens e cartão escrito solto apareciam no log | **Resolvido na 0.2.0** (ADR 0012), com os limites do README |
+| 0.2.0 | Dígito colado em um CPF (`1123.456.789-09`) faz o número não ser ocultado; achado pelo Hypothesis | Aceito: não cortar pedaço de número maior. Limite no README |
+| 0.2.0 | Chave Pix aleatória, placa, CEP e IP não são reconhecidos | Sem versão definida |

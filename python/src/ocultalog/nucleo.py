@@ -6,19 +6,28 @@ from ocultalog.campos import (
     ocultar_campos,
     reservar_liberados,
 )
+from ocultalog.cartao import ocultar_cartao
 from ocultalog.cnpj import ocultar_cnpj
 from ocultalog.codigo import ler_chave
 from ocultalog.cpf import ocultar_cpf
 from ocultalog.emails import ocultar_email
 from ocultalog.telefone import ocultar_telefone
+from ocultalog.tokens import ocultar_token
 
 # A ordem importa (ADR 0004): o maior e mais específico vem primeiro,
 # para um tipo não cortar um pedaço de outro.
-ORDEM = (ocultar_email, ocultar_cnpj, ocultar_cpf, ocultar_telefone)
+ORDEM = (
+    ocultar_token,
+    ocultar_email,
+    ocultar_cnpj,
+    ocultar_cartao,
+    ocultar_cpf,
+    ocultar_telefone,
+)
 
 
 def ocultar(texto: str, ocultar_campos_extra=(), liberar_campos=()) -> str:
-    """Oculta campos marcados, e-mail, CNPJ, CPF e telefone (ADR 0004 e 0005).
+    """Oculta campos marcados, token, e-mail, CNPJ, cartão, CPF e telefone (ADR 0004, 0005 e 0012).
 
     Com OCULTALOG_CHAVE no ambiente, e-mail, CNPJ, CPF e telefone ganham um código (ADR 0006).
 

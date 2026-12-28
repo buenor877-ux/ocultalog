@@ -1,6 +1,6 @@
 # OcultaLog.Serilog
 
-Liga o [OcultaLog](https://www.nuget.org/packages/OcultaLog) ao Serilog: CPF, CNPJ, e-mail, telefone e campos como `nome` são ocultados **antes que o log seja gravado**, inclusive o texto das exceções.
+Liga o [OcultaLog](https://www.nuget.org/packages/OcultaLog) ao Serilog: CPF, CNPJ, e-mail, telefone, cartão, tokens e campos como `nome` e `senha` são ocultados **antes que o log seja gravado**, inclusive o texto das exceções.
 
 ```powershell
 dotnet add package OcultaLog.Serilog

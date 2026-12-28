@@ -49,7 +49,10 @@ def tipos_na_linha(linha: str) -> list[str]:
 
     # e-mails de exemplo (example.com) são tirados antes, para não serem barrados
     linha = PROCURA_EMAIL.sub(
-        lambda achado: "" if DOMINIOS_DE_EXEMPLO.search(achado[0]) else achado[0], linha
+        lambda achado: (
+            "" if achado["dominio"] and DOMINIOS_DE_EXEMPLO.search(achado[0]) else achado[0]
+        ),
+        linha,
     )
 
     achados = []

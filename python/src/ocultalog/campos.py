@@ -37,6 +37,20 @@ CAMPOS_OCULTOS_PADRAO = (
     "birth_date",
     "diagnosis",
     "card_number",
+    # segredos: dão acesso ao sistema se vazarem (ADR 0012)
+    "senha",
+    "password",
+    "passwd",
+    "pwd",
+    "secret",
+    "client_secret",
+    "token",
+    "access_token",
+    "refresh_token",
+    "api_key",
+    "apikey",
+    "api-key",
+    "authorization",
 )
 
 # Marcadores que guardam o lugar de um valor liberado enquanto o núcleo procura dados.
@@ -57,17 +71,50 @@ VALOR_SOLTO_LIBERADO = r"[^\s,;|)\]}]+"
 
 
 @lru_cache(maxsize=32)
-def _procura_campo(nomes: tuple[str, ...], valor_solto: str) -> re.Pattern[str]:
-    """Monta a busca por 'nome: valor'. O valor pode vir entre aspas ou solto."""
+def _procura_campo(
+    nomes: tuple[str, ...], valor_solto: str, com_estrutura: bool = False
+) -> re.Pattern[str]:
+    """Monta a busca por 'nome: valor'. O valor pode vir entre aspas, solto ou,
+    com com_estrutura, ser uma estrutura que começa por { [ ou (."""
+    estrutura = r"|(?P<estrutura>[{\[(])" if com_estrutura else ""
     alternativas = "|".join(re.escape(nome) for nome in sorted(nomes, key=len, reverse=True))
     return re.compile(
         # o nome do campo inteiro (não pega 'nome_arquivo' nem 'sobrenome' quando só 'nome' vale)
         rf"(?P<prefixo>(?<!\w)(?:{alternativas})[\"']?[ \t]*[:=][ \t]*)"
         # valor entre aspas (aceita \' dentro) ou solto
         r"(?:(?P<aspa>[\"'])(?P<entre_aspas>(?:\\.|(?!(?P=aspa))[^\\])*)(?P=aspa)"
+        rf"{estrutura}"
         rf"|(?P<solto>{valor_solto}))",
         re.IGNORECASE,
     )
+
+
+def _fim_da_estrutura(texto: str, inicio: int) -> int:
+    """Posição logo depois do fechamento da estrutura aberta em texto[inicio].
+
+    Sem fechamento, devolve o fim do texto: oculta a mais, nunca a menos.
+    """
+    pares = {"{": "}", "[": "]", "(": ")"}
+    esperados: list[str] = []
+    aspa = None
+    posicao = inicio
+    while posicao < len(texto):
+        caractere = texto[posicao]
+        if aspa:
+            if caractere == "\\":
+                posicao += 1  # pula o caractere escapado
+            elif caractere == aspa:
+                aspa = None
+        elif caractere in "\"'" and texto[posicao - 1] in "{[(:=, \t\r\n":
+            aspa = caractere  # apóstrofo no meio de uma palavra (D'Arc) não abre aspas
+        elif caractere in pares:
+            esperados.append(pares[caractere])
+        elif esperados and caractere == esperados[-1]:
+            esperados.pop()
+            if not esperados:
+                return posicao + 1
+        posicao += 1
+    return len(texto)
 
 
 def ocultar_campos(texto: str, nomes) -> str:
@@ -76,15 +123,24 @@ def ocultar_campos(texto: str, nomes) -> str:
     if not nomes:
         return texto
 
-    def trocar(achado: re.Match[str]) -> str:
+    procura = _procura_campo(nomes, VALOR_SOLTO_MARCADO, com_estrutura=True)
+    partes: list[str] = []
+    copiado = 0  # até onde o texto original já foi para o resultado
+    while achado := procura.search(texto, copiado):
+        partes.append(texto[copiado : achado.start()])
+        partes.append(achado["prefixo"])
+        copiado = achado.end()
         if achado["aspa"]:
-            aspa = achado["aspa"]
-            return f"{achado['prefixo']}{aspa}{OCULTO}{aspa}"
-        valor = achado["solto"]
-        # espaços no fim do valor não fazem parte dele
-        return f"{achado['prefixo']}{OCULTO}{valor[len(valor.rstrip()) :]}"
-
-    return _procura_campo(nomes, VALOR_SOLTO_MARCADO).sub(trocar, texto)
+            partes.append(f"{achado['aspa']}{OCULTO}{achado['aspa']}")
+        elif achado["estrutura"]:
+            partes.append(OCULTO)
+            copiado = _fim_da_estrutura(texto, achado.start("estrutura"))
+        else:
+            valor = achado["solto"]
+            # espaços no fim do valor não fazem parte dele
+            partes.append(f"{OCULTO}{valor[len(valor.rstrip()) :]}")
+    partes.append(texto[copiado:])
+    return "".join(partes)
 
 
 def reservar_liberados(texto: str, nomes) -> tuple[str, dict[str, str]]:

@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão 0.2.0.** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell
@@ -24,10 +24,10 @@ logging.error("CPF %s não encontrado", "123.456.789-09")
 # grava: CPF [CPF] não encontrado
 ```
 
-Campos marcados (`nome`, `diagnostico`, `conta`...) viram `[OCULTO]`. Para liberar um campo ou marcar outro:
+Além de CPF, CNPJ, e-mail e telefone, são ocultados número de cartão (`[CARTAO]`), tokens `Bearer` e JWT (`[TOKEN]`) e campos marcados (`nome`, `senha`, `token`, `conta`...), que viram `[OCULTO]`. Para liberar um campo ou marcar outro:
 
 ```python
-proteger(liberar_campos=("numero_pedido",), ocultar_campos=("cartao",))
+proteger(liberar_campos=("numero_pedido",), ocultar_campos=("cliente",))
 ```
 
 Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python/exemplos/cadastro.py).

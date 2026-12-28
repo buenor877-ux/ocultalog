@@ -1,6 +1,6 @@
 # OcultaLog
 
-Oculta dados pessoais brasileiros (CPF, CNPJ, e-mail, telefone e campos como `nome`) em um texto, **antes que ele seja gravado em um log**.
+Oculta dados pessoais brasileiros e segredos (CPF, CNPJ, e-mail, telefone, cartão, tokens e campos como `nome` e `senha`) em um texto, **antes que ele seja gravado em um log**.
 
 Se você usa Serilog, instale o pacote [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog), que já traz este.
 

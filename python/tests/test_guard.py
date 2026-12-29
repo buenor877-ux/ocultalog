@@ -223,3 +223,19 @@ def test_executar_como_modulo(tmp_path):
         text=True,
     )
     assert resultado.returncode == 1
+
+
+@pytest.mark.parametrize(
+    "linha, tipos",
+    [
+        ("pix 123e4567-e89b-12d3-a456-426614174000", ["PIX"]),
+        ("cep = '85800-000'", ["CEP"]),
+        ("placa = 'BRA2E19'", ["PLACA"]),
+        ("servidor = '8.8.8.8'", ["IP"]),
+        ("servidor = '192.168.0.1'", []),
+        ("exemplo = '203.0.113.10' ou '2001:db8::1'", []),
+        ("esperado = 'CPF [CPF] e x[IP]'", []),
+    ],
+)
+def test_tipos_novos_e_marcadores(linha, tipos):
+    assert tipos_na_linha(linha) == tipos

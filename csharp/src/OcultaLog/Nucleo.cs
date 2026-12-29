@@ -3,13 +3,27 @@ namespace OcultaLog;
 /// <summary>Núcleo do OcultaLog: recebe um texto e devolve o texto com os dados pessoais ocultados.</summary>
 public static class Nucleo
 {
+    // Cada busca só roda se o texto tem o mínimo para ela achar algo (ADR 0015).
+    private static readonly Func<string, bool> TemToken = t =>
+        t.Contains("eyJ", StringComparison.Ordinal) || t.Contains("bearer", StringComparison.OrdinalIgnoreCase);
+    private static readonly Func<string, bool> TemArroba = t => t.Contains('@');
+    private static readonly Func<string, bool> TemTraco = t => t.Contains('-');
+    private static readonly Func<string, bool> TemNumero = t => t.Any(char.IsDigit);
+
     // A ordem importa (ADR 0004): o maior e mais específico vem primeiro,
     // para um tipo não cortar um pedaço de outro.
-    private static readonly Func<string, string?, string>[] Ordem =
+    private static readonly (Func<string, bool> PodeTer, Func<string, string?, string> Ocultar)[] Ordem =
     [
-        Tokens.Ocultar, Emails.Ocultar,
-        Pix.Ocultar, // antes dos números, para nenhum cortar um pedaço da chave
-        Cnpj.Ocultar, Cartao.Ocultar, Cpf.Ocultar, Telefone.Ocultar, Cep.Ocultar, Placa.Ocultar, Ip.Ocultar,
+        (TemToken, Tokens.Ocultar),
+        (TemArroba, Emails.Ocultar),
+        (TemTraco, Pix.Ocultar), // antes dos números, para nenhum cortar um pedaço da chave
+        (TemNumero, Cnpj.Ocultar),
+        (TemNumero, Cartao.Ocultar),
+        (TemNumero, Cpf.Ocultar),
+        (TemNumero, Telefone.Ocultar),
+        (TemNumero, Cep.Ocultar),
+        (TemNumero, Placa.Ocultar),
+        (TemNumero, Ip.Ocultar),
     ];
 
     /// <summary>
@@ -42,11 +56,19 @@ public static class Nucleo
             .Concat(ocultarCamposExtra ?? [])
             .Where(n => !liberados.Contains(n.Trim().ToLowerInvariant())); // liberar vence (ADR 0005)
 
-        texto = Campos.Ocultar(texto, marcados);
-        (texto, var guardados) = Campos.ReservarLiberados(texto, liberados);
-        foreach (var ocultarUmTipo in Ordem)
+        bool podeTerCampo = texto.Contains(':') || texto.Contains('='); // sem eles não há campo
+        if (podeTerCampo)
         {
-            texto = ocultarUmTipo(texto, chave);
+            texto = Campos.Ocultar(texto, marcados);
+        }
+
+        (texto, var guardados) = Campos.ReservarLiberados(texto, podeTerCampo ? liberados : []);
+        foreach (var (podeTer, ocultarUmTipo) in Ordem)
+        {
+            if (podeTer(texto))
+            {
+                texto = ocultarUmTipo(texto, chave);
+            }
         }
 
         return Campos.DevolverLiberados(texto, guardados);

@@ -48,7 +48,7 @@ Log.Logger = new LoggerConfiguration()
 Exemplo completo: [`csharp/exemplos/Cadastro`](csharp/exemplos/Cadastro/Program.cs). O C# usa os mesmos arquivos de [`casos/`](casos), e dá a mesma saída que o Python ([ADR 0009](docs/decisoes/0009-diferencas-entre-python-e-csharp.md)).
 
 ### ocultalog-guard: barrar dado pessoal no código
-Procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** (por exemplo, um CPF de verdade colado em um teste) e barra o commit. Funciona em qualquer projeto, de qualquer linguagem.
+Procura CPF, CNPJ, e-mail, telefone, chave Pix, CEP, placa e IP público **escritos nos arquivos** (por exemplo, um CPF de verdade colado em um teste) e barra o commit. Funciona em qualquer projeto, de qualquer linguagem.
 
 ```powershell
 ocultalog-guard                    # confere todos os arquivos do Git

@@ -10,9 +10,9 @@ public static class Placa
         @"(?<![0-9A-Za-z_-])[A-Z]{3}\d[A-Z]\d{2}(?![0-9A-Za-z_-])",
         RegexOptions.CultureInvariant, Tempo.Limite);
 
-    // O formato antigo (ABC-1234) se confunde com códigos como ISO-8859: só depois de "placa".
+    // O formato antigo (ABC-1234) se confunde com códigos como ISO-8859: só depois de placa, veículo, carro ou moto.
     private static readonly Regex ComContexto = new(
-        @"(?<antes>(?<![A-Za-z])(?:placa|plate)[""']?[ \t]*(?:[:=][ \t]*)?[""']?)"
+        @"(?<antes>(?<![A-Za-z])(?:placa|plate|ve[ií]culo|carro|moto)[""']?[ \t]*(?:[:=][ \t]*)?[""']?)"
         + @"(?<placa>[A-Z]{3}-?\d[A-Z0-9]\d{2})(?![0-9A-Za-z_-])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, Tempo.Limite);
 

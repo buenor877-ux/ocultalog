@@ -1,6 +1,12 @@
 {
   "sobre": "Chave Pix, CEP, placa e IP (0.4.0, ADR 0014). Todos os dados são fictícios.",
   "ocultar": [
+    {"descricao": "moto com placa antiga", "entrada": "moto ABC-1234", "esperado": "moto [PLACA]"},
+    {"descricao": "carro com placa antiga", "entrada": "carro: abc1234", "esperado": "carro: [PLACA]"},
+    {"descricao": "veículo com placa antiga", "entrada": "veículo ABC-1234 multado", "esperado": "veículo [PLACA] multado"},
+    {"descricao": "pagador em JSON", "entrada": "{\"pagador\": \"123e4567-e89b-12d3-a456-426614174000\"}", "esperado": "{\"pagador\": \"[PIX]\"}"},
+    {"descricao": "recebedor", "entrada": "recebedor 123e4567-e89b-12d3-a456-426614174000", "esperado": "recebedor [PIX]"},
+    {"descricao": "chave sozinha antes da UUID", "entrada": "chave: 123e4567-e89b-12d3-a456-426614174000", "esperado": "chave: [PIX]"},
     {"descricao": "pix depois da palavra", "entrada": "pix 123e4567-e89b-12d3-a456-426614174000 enviado", "esperado": "pix [PIX] enviado"},
     {"descricao": "chave pix aleatória", "entrada": "chave Pix aleatória: 123E4567-E89B-12D3-A456-426614174000", "esperado": "chave Pix aleatória: [PIX]"},
     {"descricao": "pix em JSON", "entrada": "{\"pix_key\": \"123e4567-e89b-12d3-a456-426614174000\"}", "esperado": "{\"pix_key\": \"[PIX]\"}"},
@@ -17,6 +23,8 @@
     {"descricao": "IPv6 entre colchetes", "entrada": "[2804:14c:1:2:3:4:5:6]:80", "esperado": "[[IP]]:80"}
   ],
   "alarme_falso": [
+    {"descricao": "moto dentro de outra palavra", "entrada": "terremoto ABC-1234"},
+    {"descricao": "chave de idempotência não é Pix", "entrada": "chave de idempotência 123e4567-e89b-12d3-a456-426614174000"},
     {"descricao": "identificador de requisição", "entrada": "request_id 123e4567-e89b-12d3-a456-426614174000"},
     {"descricao": "código com 5 e 3 números dentro de um maior", "entrada": "lote 12345-678-90"},
     {"descricao": "8 números sem a palavra cep", "entrada": "pedido 85800000"},

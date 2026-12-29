@@ -36,9 +36,9 @@ Saídas de log adicionadas **depois** do `proteger()` ficam sem proteção.
 |---|---|---|
 | CPF, CNPJ, e-mail, telefone | `[CPF]`, `[CNPJ]`, `[EMAIL]`, `[TELEFONE]` | |
 | Cartão | `[CARTAO]` | 15 ou 16 números, começo de bandeira e dígito verificador certo |
-| Chave Pix aleatória | `[PIX]` | Só depois de `pix` ou `chave aleatória` |
+| Chave Pix aleatória | `[PIX]` | Só depois de `pix`, `chave`, `recebedor` ou `pagador` |
 | CEP | `[CEP]` | `85800-000`; os 8 números juntos, só depois de `cep` |
-| Placa | `[PLACA]` | Mercosul (`ABC1D23`); o formato antigo, só depois de `placa` |
+| Placa | `[PLACA]` | Mercosul (`ABC1D23`); o formato antigo, só depois de `placa`, `veículo`, `carro` ou `moto` |
 | IP público | `[IP]` | IPv4 e IPv6. Endereços internos (`127.0.0.1`, `10.x`, `192.168.x`, `::1`) continuam visíveis |
 | Token | `[TOKEN]` | JWT (`eyJ...`) ou `Bearer` seguido de 16 caracteres ou mais |
 
@@ -72,14 +72,14 @@ py -c "import secrets; print(secrets.token_hex(32))"
 ```
 
 ## ocultalog-guard: barrar dado pessoal no código
-O pacote também traz um comando que procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** de um repositório Git e barra o commit.
+O pacote também traz um comando que procura CPF, CNPJ, e-mail, telefone, chave Pix, CEP, placa e IP público **escritos nos arquivos** de um repositório Git e barra o commit.
 
 ```powershell
 ocultalog-guard                    # confere todos os arquivos do Git
 ocultalog-guard --instalar-hook    # passa a conferir antes de cada commit
 ```
 
-Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário na linha, ou liste o arquivo em `.ocultalog-guard`. Ele confere o texto linha por linha e não olha o histórico do Git.
+Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário na linha, ou liste o arquivo em `.ocultalog-guard`. IPs das faixas reservadas para documentação (como `203.0.113.10`) são aceitos. Ele confere o texto linha por linha e não olha o histórico do Git.
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
@@ -96,7 +96,7 @@ Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário
 - O mesmo telefone sem DDD, ou só com números, ganha um código diferente.
 
 ## Lentidão
-Medida em um computador com Windows 11 e Python 3.14.7: na 0.4.0, cerca de 0,1 milissegundo por mensagem curta, e 1,5 milissegundo em uma mensagem de 2 mil caracteres. Em outro computador o número muda.
+Medida em um computador com Windows 11 e Python 3.14.7: na 0.4.0, cerca de 30 microssegundos por mensagem curta. Em 2 mil caracteres, cerca de 0,1 milissegundo sem números e 1,4 milissegundo com números. Em outro computador o número muda.
 
 ## Licença
 [MIT](https://github.com/buenor877-ux/ocultalog/blob/main/LICENSE)

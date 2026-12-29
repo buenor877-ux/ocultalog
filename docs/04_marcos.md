@@ -105,6 +105,7 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 ## Versão 0.4.0. Chave Pix, CEP, placa e IP
 - [x] Detectar os quatro dados em Python e C# (ADR 0014)
 - [x] Medir alarmes falsos e tempo
+- [x] Aceitar mais palavras antes de Pix e placa, pular buscas sem chance e incluir os quatro dados no guard (ADR 0015)
 - [ ] Publicar no PyPI e no NuGet
 
 **Pronto quando:** Python e C# passam nos casos de `casos/dados_0_4.json` e a 0.4.0 está publicada.
@@ -144,9 +145,10 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | 0.2.0 | Dígito colado em um CPF (`1123.456.789-09`) faz o número não ser ocultado; achado pelo Hypothesis | Aceito: não cortar pedaço de número maior. Limite no README |
 | 0.2.0 | Chave Pix aleatória, placa, CEP e IP não são reconhecidos | **Resolvido na 0.4.0** (ADR 0014), com os limites do README |
 | 0.4.0 | Chave Pix e placa antiga escritas sem a palavra antes aparecem no log | Aceito: os formatos se confundem com IDs de requisição e nomes de normas. Limite no README |
-| 0.4.0 | As buscas novas deixaram o motor mais lento: cerca de 1,5 ms em 2 mil caracteres | Sem versão definida |
+| 0.4.0 | As buscas novas deixaram o motor mais lento: cerca de 1,5 ms em 2 mil caracteres | **Melhorado na 0.4.0** (ADR 0015); com números continua perto de 1,4 ms |
 | 0.4.0 | A busca de contexto do CNPJ no C# copiava o texto a cada achado | **Resolvido na 0.4.0** |
-| 0.4.0 | O `ocultalog-guard` não procura Pix, CEP, placa nem IP no código | Sem versão definida |
+| 0.4.0 | O `ocultalog-guard` não procura Pix, CEP, placa nem IP no código | **Resolvido na 0.4.0** (ADR 0015) |
+| 0.4.0 | O guard acusava linha que só tinha o texto de um marcador, como `[CPF]` | **Resolvido na 0.4.0** (ADR 0015) |
 | 0.2.0 | Parte das ações do GitHub usava etiqueta móvel (`@v5`), inclusive na publicação | **Resolvido na 0.3.0** (ADR 0013) |
 | 0.3.0 | CodeQL aponta exposição de dado pessoal no exemplo em C#, porque não sabe que o formatador oculta antes de gravar | Marcado como falso positivo no GitHub; saída do exemplo conferida |
 | 0.3.0 | O SonarCloud pula os PRs do Dependabot (sem token): a cobertura só é conferida depois do merge | Aceito: CI e CodeQL rodam no PR |

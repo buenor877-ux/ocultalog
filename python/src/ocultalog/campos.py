@@ -9,7 +9,8 @@ from functools import lru_cache
 
 OCULTO = "[OCULTO]"
 
-# Campos que o OcultaLog oculta sem ninguém pedir (RF06): nome, diagnóstico e dado bancário.
+# Campos que o OcultaLog oculta sem ninguém pedir (RF06):
+# nome, diagnóstico e dados bancários.
 CAMPOS_OCULTOS_PADRAO = (
     "nome",
     "nome_completo",

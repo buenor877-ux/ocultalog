@@ -14,3 +14,5 @@ Os workflows publicam os pacotes. Uma etiqueta como `@v5` pode ser movida pelo a
 ## Consequências
 - Atualizações chegam como pull requests e precisam ser revisadas antes do merge.
 - Uma dependência atualizada pode mudar o resultado: os testes precisam passar antes.
+- O CodeQL pode apontar código que o OcultaLog já protege (ele não conhece o formatador). Cada alerta é conferido antes de ser marcado como falso positivo.
+- Os PRs do Dependabot não recebem o token do SonarCloud, então essa análise só roda depois do merge.

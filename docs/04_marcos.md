@@ -97,7 +97,8 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 - [x] Fixar as ações do GitHub pela versão exata
 - [x] CodeQL, Dependabot e `SECURITY.md` (ADR 0013)
-- [ ] Ligar o relato particular de falhas nas configurações do repositório
+- [x] Ligar o relato particular de falhas nas configurações do repositório
+- [x] Revisar o primeiro resultado do CodeQL e os primeiros PRs do Dependabot (10, todos mesclados)
 
 **Pronto quando:** o CodeQL roda verde na `main` e o atalho do `SECURITY.md` abre o formulário.
 
@@ -136,3 +137,5 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | 0.2.0 | Dígito colado em um CPF (`1123.456.789-09`) faz o número não ser ocultado; achado pelo Hypothesis | Aceito: não cortar pedaço de número maior. Limite no README |
 | 0.2.0 | Chave Pix aleatória, placa, CEP e IP não são reconhecidos | Sem versão definida |
 | 0.2.0 | Parte das ações do GitHub usava etiqueta móvel (`@v5`), inclusive na publicação | **Resolvido na 0.3.0** (ADR 0013) |
+| 0.3.0 | CodeQL aponta exposição de dado pessoal no exemplo em C#, porque não sabe que o formatador oculta antes de gravar | Marcado como falso positivo no GitHub; saída do exemplo conferida |
+| 0.3.0 | O SonarCloud pula os PRs do Dependabot (sem token): a cobertura só é conferida depois do merge | Aceito: CI e CodeQL rodam no PR |

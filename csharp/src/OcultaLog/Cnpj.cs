@@ -78,8 +78,9 @@ public static class Cnpj
 
             // Com letras e o dígito errado, só oculta se o texto diz que é um CNPJ (ADR 0007).
             int inicio = achado.Index;
-            string antes = texto[..inicio];
-            Match contexto = ContextoCnpj.Match(antes, Math.Max(0, inicio - 20));
+            // olha só os 30 caracteres de antes, sem copiar o texto
+            int janela = Math.Max(0, inicio - 30);
+            Match contexto = ContextoCnpj.Match(texto, janela, inicio - janela);
             if (contexto.Success)
             {
                 return Codigo.Rotulo("CNPJ", trecho, chave);

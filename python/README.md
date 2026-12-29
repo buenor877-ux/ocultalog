@@ -1,6 +1,6 @@
 # OcultaLog
 
-Oculta dados pessoais brasileiros e segredos (CPF, CNPJ, e-mail, telefone, cartão, tokens e campos como `nome` e `senha`) **antes que sejam gravados nos logs**.
+Oculta dados pessoais brasileiros e segredos (CPF, CNPJ, e-mail, telefone, cartão, chave Pix, CEP, placa, IP, tokens e campos como `nome` e `senha`) **antes que sejam gravados nos logs**.
 
 ## O problema
 Programas gravam logs para investigar erros, e neles acabam indo CPF, e-mail e nome de clientes. Esses arquivos são copiados, enviados para outros serviços e guardados por meses. O OcultaLog troca o dado antes da gravação.
@@ -36,6 +36,10 @@ Saídas de log adicionadas **depois** do `proteger()` ficam sem proteção.
 |---|---|---|
 | CPF, CNPJ, e-mail, telefone | `[CPF]`, `[CNPJ]`, `[EMAIL]`, `[TELEFONE]` | |
 | Cartão | `[CARTAO]` | 15 ou 16 números, começo de bandeira e dígito verificador certo |
+| Chave Pix aleatória | `[PIX]` | Só depois de `pix` ou `chave aleatória` |
+| CEP | `[CEP]` | `85800-000`; os 8 números juntos, só depois de `cep` |
+| Placa | `[PLACA]` | Mercosul (`ABC1D23`); o formato antigo, só depois de `placa` |
+| IP público | `[IP]` | IPv4 e IPv6. Endereços internos (`127.0.0.1`, `10.x`, `192.168.x`, `::1`) continuam visíveis |
 | Token | `[TOKEN]` | JWT (`eyJ...`) ou `Bearer` seguido de 16 caracteres ou mais |
 
 ## Campos ocultados pelo nome
@@ -84,13 +88,15 @@ Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário
 - Senha sem aspas e com vírgula ou `;` deixa o resto à mostra (`senha=abc,123`).
 - Um nome diferente dos da lista (`db_senha`, `minha_senha`) não é reconhecido, e outros formatos de chave e token também não.
 - Um dígito colado antes ou depois de um CPF faz o número ser tratado como outro, maior, e ele não é ocultado.
+- Chave Pix sem a palavra antes, e placa antiga sem a palavra antes, **não** são ocultadas.
+- Um número de 5 e 3 algarismos com traço é tratado como CEP, mesmo que seja outra coisa. Um número de versão com quatro partes pode ser tratado como IP se não vier depois de `versão`, `version`, `release` ou `build`.
 - Um número qualquer de 15 ou 16 algarismos pode, por acaso, passar na conta de cartão e ser ocultado.
 - Oculta a mais de propósito: `nome: relatorio.csv` e qualquer 11 números seguidos também somem.
 - CNPJ com letras e dígito errado, e telefone fixo sem DDD, só são ocultados com a palavra antes (`cnpj`, `telefone`, `tel`, `fone`, `celular`, `phone`).
 - O mesmo telefone sem DDD, ou só com números, ganha um código diferente.
 
 ## Lentidão
-Medida em um computador com Windows 11 e Python 3.14.7: cerca de 30 a 40 microssegundos por mensagem curta, e 0,7 milissegundo em uma mensagem de 2 mil caracteres. Em outro computador o número muda.
+Medida em um computador com Windows 11 e Python 3.14.7: na 0.4.0, cerca de 0,1 milissegundo por mensagem curta, e 1,5 milissegundo em uma mensagem de 2 mil caracteres. Em outro computador o número muda.
 
 ## Licença
 [MIT](https://github.com/buenor877-ux/ocultalog/blob/main/LICENSE)

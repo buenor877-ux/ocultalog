@@ -32,6 +32,12 @@ public class SegredosTests
     [InlineData("nome:{")]
     [InlineData("4111 ")]
     [InlineData("a@")]
+    [InlineData("pix ")]
+    [InlineData("8.8.8.8 ")]
+    [InlineData("2001:")]
+    [InlineData("12345-")]
+    [InlineData("ABC1D23 ")]
+    [InlineData("12ABC34501DE99 ")]
     public void TextoLongoNaoTrava(string pedaco)
     {
         var texto = new StringBuilder().Insert(0, pedaco, 100_000 / pedaco.Length + 1).ToString()[..100_000];

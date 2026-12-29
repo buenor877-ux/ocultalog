@@ -76,6 +76,9 @@ Sem a variável de ambiente `OCULTALOG_CHAVE` (32 caracteres ou mais), sai só `
 
 A lista completa de limites, os campos ocultados e a instalação estão no [README do pacote](python/README.md).
 
+## Segurança
+Para relatar uma falha em particular, veja o [SECURITY.md](SECURITY.md).
+
 ## Documentos
 - [Visão](docs/01_visao.md)
 - [Requisitos](docs/02_requisitos.md)

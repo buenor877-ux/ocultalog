@@ -88,9 +88,18 @@ As semanas são estimativas.
 - [x] Ocultar senhas, tokens e cartão
 - [x] Ocultar campo com estrutura inteiro
 - [x] Testes gerados com Hypothesis
-- [ ] Publicar no PyPI e no NuGet
+- [x] Publicar no PyPI e no NuGet (0.2.0, em 28/12/2026)
 
 **Pronto quando:** um texto de 100 mil caracteres é processado em menos de 2 segundos, e Python e C# passam nos casos de `casos/segredos.json`.
+
+## Versão 0.3.0. Segurança da publicação
+Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
+
+- [x] Fixar as ações do GitHub pela versão exata
+- [x] CodeQL, Dependabot e `SECURITY.md` (ADR 0013)
+- [ ] Ligar o relato particular de falhas nas configurações do repositório
+
+**Pronto quando:** o CodeQL roda verde na `main` e o atalho do `SECURITY.md` abre o formulário.
 
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
@@ -126,3 +135,4 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Depois da 0.1.0 | Senhas, tokens e cartão escrito solto apareciam no log | **Resolvido na 0.2.0** (ADR 0012), com os limites do README |
 | 0.2.0 | Dígito colado em um CPF (`1123.456.789-09`) faz o número não ser ocultado; achado pelo Hypothesis | Aceito: não cortar pedaço de número maior. Limite no README |
 | 0.2.0 | Chave Pix aleatória, placa, CEP e IP não são reconhecidos | Sem versão definida |
+| 0.2.0 | Parte das ações do GitHub usava etiqueta móvel (`@v5`), inclusive na publicação | **Resolvido na 0.3.0** (ADR 0013) |

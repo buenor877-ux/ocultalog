@@ -1,0 +1,15 @@
+# Abre pull requests quando há versão nova de ação ou de dependência.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: uv
+    directory: /python
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /csharp
+    schedule:
+      interval: weekly

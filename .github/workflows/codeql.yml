@@ -1,0 +1,32 @@
+# Análise de segurança do GitHub (CodeQL) no Python, no C# e nos próprios workflows.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1" # toda segunda, para pegar regras novas
+
+permissions:
+  contents: read
+
+jobs:
+  analisar:
+    name: ${{ matrix.linguagem }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # grava os alertas na aba Security
+    strategy:
+      fail-fast: false
+      matrix:
+        linguagem: [python, csharp, actions]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.linguagem }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

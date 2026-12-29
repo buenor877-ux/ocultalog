@@ -53,6 +53,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0010. ocultalog-guard: procurar dado pessoal nos arquivos](decisoes/0010-priva-guard.md)
 - [0011. O projeto passa a se chamar OcultaLog](decisoes/0011-nome-ocultalog.md)
 - [0012. Segredos, cartão, estrutura e textos longos](decisoes/0012-segredos-e-textos-longos.md)
+- [0013. Segurança da publicação](decisoes/0013-seguranca-da-publicacao.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

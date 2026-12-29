@@ -1,6 +1,6 @@
 # ADR 0014. Chave Pix, CEP, placa e IP
 
-Data: 29/12/2026. Situação: aceita.
+Data: 29/12/2026. Situação: aceita; palavras de contexto ampliadas no [ADR 0015](0015-ajustes-da-0-4.md).
 
 ## Contexto
 Esses quatro dados apareciam no log. Os formatos se parecem com coisas que o log precisa mostrar: identificadores de requisição, números de norma, versões e endereços da própria máquina.

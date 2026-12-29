@@ -1,5 +1,7 @@
 """Núcleo do OcultaLog: recebe um texto e devolve o texto com os dados pessoais ocultados."""
 
+import re
+
 from ocultalog.campos import (
     CAMPOS_OCULTOS_PADRAO,
     devolver_liberados,
@@ -18,19 +20,35 @@ from ocultalog.placa import ocultar_placa
 from ocultalog.telefone import ocultar_telefone
 from ocultalog.tokens import ocultar_token
 
+
+# Cada busca só roda se o texto tem o mínimo para ela achar algo (ADR 0015).
+def _tem_token(texto: str) -> bool:
+    return "eyJ" in texto or "bearer" in texto.lower()
+
+
+def _tem_arroba(texto: str) -> bool:
+    return "@" in texto
+
+
+def _tem_traco(texto: str) -> bool:
+    return "-" in texto
+
+
+TEM_NUMERO = re.compile(r"\d").search
+
 # A ordem importa (ADR 0004): o maior e mais específico vem primeiro,
 # para um tipo não cortar um pedaço de outro.
 ORDEM = (
-    ocultar_token,
-    ocultar_email,
-    ocultar_pix,  # antes dos números, para nenhum cortar um pedaço da chave
-    ocultar_cnpj,
-    ocultar_cartao,
-    ocultar_cpf,
-    ocultar_telefone,
-    ocultar_cep,
-    ocultar_placa,
-    ocultar_ip,
+    (_tem_token, ocultar_token),
+    (_tem_arroba, ocultar_email),
+    (_tem_traco, ocultar_pix),  # antes dos números, para nenhum cortar um pedaço da chave
+    (TEM_NUMERO, ocultar_cnpj),
+    (TEM_NUMERO, ocultar_cartao),
+    (TEM_NUMERO, ocultar_cpf),
+    (TEM_NUMERO, ocultar_telefone),
+    (TEM_NUMERO, ocultar_cep),
+    (TEM_NUMERO, ocultar_placa),
+    (TEM_NUMERO, ocultar_ip),
 )
 
 
@@ -53,8 +71,11 @@ def ocultar(texto: str, ocultar_campos_extra=(), liberar_campos=()) -> str:
         if nome.strip().lower() not in liberados  # liberar vence (ADR 0005)
     ]
 
-    texto = ocultar_campos(texto, marcados)
-    texto, guardados = reservar_liberados(texto, liberados)
-    for ocultar_um_tipo in ORDEM:
-        texto = ocultar_um_tipo(texto, chave)
+    guardados: dict[str, str] = {}
+    if ":" in texto or "=" in texto:  # sem eles não há campo
+        texto = ocultar_campos(texto, marcados)
+        texto, guardados = reservar_liberados(texto, liberados)
+    for pode_ter, ocultar_um_tipo in ORDEM:
+        if pode_ter(texto):
+            texto = ocultar_um_tipo(texto, chave)
     return devolver_liberados(texto, guardados)

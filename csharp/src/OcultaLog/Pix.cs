@@ -5,9 +5,9 @@ namespace OcultaLog;
 /// <summary>Procura e oculta chave Pix aleatória (ADR 0014).</summary>
 public static class Pix
 {
-    // O mesmo formato é usado em identificador de requisição: só vale quando o texto diz que é Pix.
+    // O mesmo formato é usado em identificador de requisição: só vale quando antes vem pix, chave, recebedor ou pagador.
     private static readonly Regex Procura = new(
-        @"(?<antes>(?<![A-Za-z])(?:pix|chave[ _]aleat[oó]ria)"
+        @"(?<antes>(?<![A-Za-z])(?:pix|chave|recebedor|pagador)"
         + @"(?:[ _-]?(?:key|chave|aleat[oó]ria|destino)){0,2}"
         + @"[""']?[ \t]*(?:[:=][ \t]*)?[""']?)"
         + @"(?<uuid>[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})(?![0-9A-Za-z-])",

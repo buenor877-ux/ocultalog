@@ -1,7 +1,8 @@
 """ocultalog-guard: procura dado pessoal no código e nos arquivos de teste (Marco 9).
 
-Serve para barrar o commit (ou o GitHub Actions) quando um CPF, CNPJ, e-mail ou telefone
-de verdade foi escrito em um arquivo. Usa as mesmas regras do OcultaLog, então um número que
+Serve para barrar o commit (ou o GitHub Actions) quando um CPF, CNPJ, e-mail, telefone,
+chave Pix, CEP, placa ou IP público de verdade foi escrito em um arquivo.
+Usa as mesmas regras do OcultaLog, então um número que
 não é CPF (dígito errado) não é barrado.
 
 O valor achado nunca é mostrado: a saída diz só o arquivo, a linha e o tipo.
@@ -14,9 +15,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+from ocultalog.cep import ocultar_cep
 from ocultalog.cnpj import ocultar_cnpj
 from ocultalog.cpf import ocultar_cpf
 from ocultalog.emails import PROCURA_EMAIL, ocultar_email
+from ocultalog.ip import ocultar_ip
+from ocultalog.pix import ocultar_pix
+from ocultalog.placa import ocultar_placa
 from ocultalog.telefone import ocultar_telefone
 
 # Uma linha com este texto (em comentário) é aceita: o dado ali é de mentira.
@@ -33,12 +38,22 @@ DOMINIOS_DE_EXEMPLO = re.compile(
     re.IGNORECASE,
 )
 
-# (nome do tipo, função que oculta, marcador que ela deixa no texto)
+# Faixas reservadas para documentação (RFC 5737 e 3849): um IP delas nunca é de uma pessoa.
+IPS_DE_EXEMPLO = re.compile(
+    r"(?<![0-9A-Za-z_.:])(?:(?:192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}(?![0-9]|\.[0-9])"
+    r"|2001:0?[Dd][Bb]8:[0-9A-Fa-f:]*)"
+)
+
+# (nome do tipo, função que oculta)
 TIPOS = (
     ("EMAIL", ocultar_email),
     ("CNPJ", ocultar_cnpj),
     ("CPF", ocultar_cpf),
     ("TELEFONE", ocultar_telefone),
+    ("PIX", ocultar_pix),
+    ("CEP", ocultar_cep),
+    ("PLACA", ocultar_placa),
+    ("IP", ocultar_ip),
 )
 
 
@@ -47,6 +62,7 @@ def tipos_na_linha(linha: str) -> list[str]:
     if MARCA_DE_OK in linha:
         return []
 
+    linha = IPS_DE_EXEMPLO.sub("", linha)
     # e-mails de exemplo (example.com) são tirados antes, para não serem barrados
     linha = PROCURA_EMAIL.sub(
         lambda achado: (
@@ -58,7 +74,8 @@ def tipos_na_linha(linha: str) -> list[str]:
     achados = []
     for nome, ocultar_um_tipo in TIPOS:
         # chave=None: o marcador é sempre [TIPO]. [NUMERO] (dígito errado) não conta.
-        if f"[{nome}]" in ocultar_um_tipo(linha, None):
+        # conta os marcadores: a linha pode já ter o texto "[IP]" sem ter dado nenhum
+        if ocultar_um_tipo(linha, None).count(f"[{nome}]") > linha.count(f"[{nome}]"):
             achados.append(nome)
     return achados
 
@@ -170,7 +187,7 @@ def instalar_hook(raiz: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="ocultalog-guard",
-        description="Procura CPF, CNPJ, e-mail e telefone escritos em arquivos.",
+        description="Procura dado pessoal (CPF, CNPJ, e-mail, Pix, CEP, placa, IP...) em arquivos.",
     )
     parser.add_argument("caminhos", nargs="*", help="arquivos ou pastas (padrão: todos do Git)")
     parser.add_argument("--staged", action="store_true", help="só o que vai para o commit")

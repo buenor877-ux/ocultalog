@@ -10,6 +10,7 @@
 - O Dependabot abriu 10 pull requests; todos foram mesclados.
 - "Testar instalação" passou em Python e C#, no Linux e no Windows, já com as ações novas.
 - Relato particular de falhas ligado no repositório.
+- Grafo de dependências e alertas do Dependabot ligados; nenhum alerta até agora.
 
 ## O que falta
 - A publicação não foi exercitada com as ações novas: só roda na próxima versão.

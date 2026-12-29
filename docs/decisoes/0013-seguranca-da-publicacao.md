@@ -10,6 +10,7 @@ Os workflows publicam os pacotes. Uma etiqueta como `@v5` pode ser movida pelo a
 - **CodeQL** analisa Python, C# e os workflows, em cada pull request e toda semana.
 - **Dependabot** abre pull requests toda semana para ações, dependências do Python e do C#.
 - `SECURITY.md` pede relato particular.
+- No repositório ficam ligados o relato particular, o grafo de dependências e os alertas do Dependabot (avisam de falha conhecida em uma dependência).
 
 ## Consequências
 - Atualizações chegam como pull requests e precisam ser revisadas antes do merge.

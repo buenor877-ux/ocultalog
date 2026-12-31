@@ -52,6 +52,10 @@ ORDEM = (
 )
 
 
+# Tipos que podem ser desligados por inteiro com liberar_campos (ADR 0017).
+DESLIGAVEIS = {"cep": ocultar_cep, "placa": ocultar_placa, "ip": ocultar_ip}
+
+
 def ocultar(texto: str, ocultar_campos_extra=(), liberar_campos=()) -> str:
     """Oculta campos marcados, token, e-mail, Pix, CNPJ, cartão, CPF, telefone, CEP, placa e IP.
 
@@ -59,6 +63,7 @@ def ocultar(texto: str, ocultar_campos_extra=(), liberar_campos=()) -> str:
 
     ocultar_campos_extra: nomes de campos a ocultar além dos padrões (RF06).
     liberar_campos: nomes de campos cujo valor não é procurado nem ocultado (RF07).
+        "ip", "cep" e "placa" também desligam a busca desse tipo no texto inteiro.
     """
     chave = ler_chave()
     if chave:
@@ -75,7 +80,8 @@ def ocultar(texto: str, ocultar_campos_extra=(), liberar_campos=()) -> str:
     if ":" in texto or "=" in texto:  # sem eles não há campo
         texto = ocultar_campos(texto, marcados)
         texto, guardados = reservar_liberados(texto, liberados)
+    desligados = [funcao for nome, funcao in DESLIGAVEIS.items() if nome in liberados]
     for pode_ter, ocultar_um_tipo in ORDEM:
-        if pode_ter(texto):
+        if ocultar_um_tipo not in desligados and pode_ter(texto):
             texto = ocultar_um_tipo(texto, chave)
     return devolver_liberados(texto, guardados)

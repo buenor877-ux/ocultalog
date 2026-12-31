@@ -19,3 +19,6 @@ Com a variável de ambiente `OCULTALOG_CHAVE` (32 caracteres ou mais), o mesmo d
 - Cada busca tem limite de 2 segundos. Se estourar, `Nucleo.Ocultar` lança `RegexMatchTimeoutException`: não grave o texto original nesse caso.
 
 A lista de campos ocultados e os demais limites estão no [README do projeto](https://github.com/buenor877-ux/ocultalog/blob/main/python/README.md). As regras são as mesmas do pacote Python.
+
+## Desligar IP, CEP ou placa
+Liberar `ip`, `cep` ou `placa` mantém esse tipo visível em qualquer lugar do texto: `liberarCampos: ["ip"]`.

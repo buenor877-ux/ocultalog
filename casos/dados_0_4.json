@@ -1,5 +1,10 @@
 {
   "sobre": "Chave Pix, CEP, placa e IP (0.4.0, ADR 0014). Todos os dados são fictícios.",
+  "liberar": [
+    {"descricao": "ip liberado fica visível no meio do texto", "liberar": ["ip"], "entrada": "acesso de 8.8.8.8 e 2001:db8::1, CPF 123.456.789-09", "esperado": "acesso de 8.8.8.8 e 2001:db8::1, CPF [CPF]"},
+    {"descricao": "cep liberado", "liberar": ["CEP"], "entrada": "entregar em 85800-000, cep 85800000, ip 8.8.8.8", "esperado": "entregar em 85800-000, cep 85800000, ip [IP]"},
+    {"descricao": "placa liberada", "liberar": ["placa"], "entrada": "veículo BRA2E19 e placa ABC-1234", "esperado": "veículo BRA2E19 e placa ABC-1234"}
+  ],
   "ocultar": [
     {"descricao": "moto com placa antiga", "entrada": "moto ABC-1234", "esperado": "moto [PLACA]"},
     {"descricao": "carro com placa antiga", "entrada": "carro: abc1234", "esperado": "carro: [PLACA]"},

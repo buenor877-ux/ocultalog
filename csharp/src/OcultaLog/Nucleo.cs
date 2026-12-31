@@ -26,13 +26,24 @@ public static class Nucleo
         (TemNumero, Ip.Ocultar),
     ];
 
+    // Tipos que podem ser desligados por inteiro com liberarCampos (ADR 0017).
+    private static readonly Dictionary<Func<string, string?, string>, string> Desligaveis = new()
+    {
+        [Cep.Ocultar] = "cep",
+        [Placa.Ocultar] = "placa",
+        [Ip.Ocultar] = "ip",
+    };
+
     /// <summary>
     /// Oculta campos marcados, token, e-mail, Pix, CNPJ, cartão, CPF, telefone, CEP, placa e IP.
     /// Com OCULTALOG_CHAVE no ambiente, os dados pessoais ganham um código (ADR 0006).
     /// </summary>
     /// <param name="texto">O texto a proteger.</param>
     /// <param name="ocultarCamposExtra">Campos a ocultar além dos padrões (RF06).</param>
-    /// <param name="liberarCampos">Campos cujo valor não é procurado nem ocultado (RF07).</param>
+    /// <param name="liberarCampos">
+    /// Campos cujo valor não é procurado nem ocultado (RF07).
+    /// "ip", "cep" e "placa" também desligam a busca desse tipo no texto inteiro.
+    /// </param>
     public static string Ocultar(
         string texto,
         IEnumerable<string>? ocultarCamposExtra = null,
@@ -65,7 +76,8 @@ public static class Nucleo
         (texto, var guardados) = Campos.ReservarLiberados(texto, podeTerCampo ? liberados : []);
         foreach (var (podeTer, ocultarUmTipo) in Ordem)
         {
-            if (podeTer(texto))
+            bool desligado = Desligaveis.TryGetValue(ocultarUmTipo, out string? tipo) && liberados.Contains(tipo);
+            if (!desligado && podeTer(texto))
             {
                 texto = ocultarUmTipo(texto, chave);
             }

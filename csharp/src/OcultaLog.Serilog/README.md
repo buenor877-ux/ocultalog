@@ -25,3 +25,6 @@ Log.Information("Cadastrando {Cpf}", "123.456.789-09");
 - Se algo falhar ao ocultar, é gravado `[FALHA AO OCULTAR]` no lugar da mensagem.
 
 As regras são as mesmas do [pacote Python](https://github.com/buenor877-ux/ocultalog/blob/main/python/README.md).
+
+## Desligar IP, CEP ou placa
+Liberar `ip`, `cep` ou `placa` mantém esse tipo visível em qualquer lugar do texto: `liberarCampos: ["ip"]`.

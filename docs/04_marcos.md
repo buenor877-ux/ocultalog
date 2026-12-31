@@ -123,6 +123,12 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 **Pronto quando:** os casos de `casos/geral.json` passam nas duas linguagens e a 0.4.1 está publicada.
 
+## Versão 0.5.0. Desligar IP, CEP e placa
+- [x] Liberar `ip`, `cep` ou `placa` desliga a busca no texto inteiro (ADR 0017)
+- [ ] Publicar no PyPI e no NuGet
+
+**Pronto quando:** os casos `liberar` de `casos/dados_0_4.json` passam nas duas linguagens e a 0.5.0 está publicada.
+
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
 
@@ -166,4 +172,4 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | 0.3.0 | CodeQL aponta exposição de dado pessoal no exemplo em C#, porque não sabe que o formatador oculta antes de gravar | Marcado como falso positivo no GitHub; saída do exemplo conferida |
 | 0.3.0 | O SonarCloud pula os PRs do Dependabot (sem token): a cobertura só é conferida depois do merge | Aceito: CI e CodeQL rodam no PR |
 | 0.4.0 (teste real) | 11 números no meio de um identificador de contêiner viravam `[NUMERO]` ou `[CPF]` | **Resolvido na 0.4.1** (ADR 0016) |
-| 0.4.0 (teste real) | IP público de servidor é ocultado, e não há como desligar isso para um IP solto no texto | Sem versão definida |
+| 0.4.0 (teste real) | IP público de servidor é ocultado, e não há como desligar isso para um IP solto no texto | **Resolvido na 0.5.0** (ADR 0017) |

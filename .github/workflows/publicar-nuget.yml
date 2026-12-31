@@ -1,4 +1,4 @@
-# Publica os pacotes OcultaLog e OcultaLog.Serilog no NuGet, sem chave guardada (Trusted Publishing).
+# Publica os pacotes OcultaLog, OcultaLog.Serilog e OcultaLog.Guard no NuGet, sem chave guardada (Trusted Publishing).
 # Roda só quando alguém clica em "Run workflow", e só na main.
 name: Publicar no NuGet
 

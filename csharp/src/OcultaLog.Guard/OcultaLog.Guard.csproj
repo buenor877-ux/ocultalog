@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- roda também em quem só tem um .NET mais novo -->
+    <RollForward>Major</RollForward>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>ocultalog-guard</ToolCommandName>
+    <Description>Barra o commit quando há CPF, CNPJ, e-mail, telefone, Pix, CEP, placa ou IP escrito no código.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/buenor877-ux/ocultalog</RepositoryUrl>
+    <Authors>Leonardo Henrique Bueno</Authors>
+    <PackageProjectUrl>https://github.com/buenor877-ux/ocultalog</PackageProjectUrl>
+    <PackageTags>lgpd;cpf;cnpj;privacidade;git;pre-commit</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OcultaLog\OcultaLog.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OcultaLog.Tests" />
+  </ItemGroup>
+
+</Project>

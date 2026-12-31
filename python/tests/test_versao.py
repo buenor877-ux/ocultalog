@@ -4,4 +4,4 @@ import ocultalog
 
 
 def test_o_pacote_tem_versao():
-    assert ocultalog.__version__ == "0.5.0"
+    assert ocultalog.__version__ == "0.6.0"

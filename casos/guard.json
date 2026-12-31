@@ -1,0 +1,23 @@
+{
+  "sobre": "Linhas de código que o ocultalog-guard barra ou aceita, em Python e C#. Dados fictícios.",
+  "linhas": [
+    {"descricao": "CPF com pontos", "linha": "cpf = \"123.456.789-09\"", "tipos": ["CPF"]},
+    {"descricao": "11 números com dígito certo", "linha": "cpf = \"12345678909\"", "tipos": ["CPF"]},
+    {"descricao": "11 números com dígito errado", "linha": "pedido = \"12345678900\"", "tipos": []},
+    {"descricao": "CNPJ", "linha": "cnpj = '11.222.333/0001-81'", "tipos": ["CNPJ"]},
+    {"descricao": "e-mail", "linha": "email = \"maria.silva@gmail.com\"", "tipos": ["EMAIL"]},
+    {"descricao": "domínio de exemplo", "linha": "email = \"teste@example.com\"", "tipos": []},
+    {"descricao": "domínio .test", "linha": "email = \"a@servidor.test\"", "tipos": []},
+    {"descricao": "telefone", "linha": "tel = \"(45) 99999-0000\"", "tipos": ["TELEFONE"]},
+    {"descricao": "dois na mesma linha", "linha": "123.456.789-09 e maria@gmail.com", "tipos": ["EMAIL", "CPF"]},
+    {"descricao": "linha aceita", "linha": "cpf = \"123.456.789-09\"  # ocultalog-guard: ok", "tipos": []},
+    {"descricao": "código sem dado", "linha": "def somar(a, b): return a + b", "tipos": []},
+    {"descricao": "chave Pix", "linha": "pix 123e4567-e89b-12d3-a456-426614174000", "tipos": ["PIX"]},
+    {"descricao": "CEP", "linha": "cep = '85800-000'", "tipos": ["CEP"]},
+    {"descricao": "placa", "linha": "placa = 'BRA2E19'", "tipos": ["PLACA"]},
+    {"descricao": "IP público", "linha": "servidor = '8.8.8.8'", "tipos": ["IP"]},
+    {"descricao": "IP interno", "linha": "servidor = '192.168.0.1'", "tipos": []},
+    {"descricao": "IPs de documentação", "linha": "exemplo = '203.0.113.10' ou '2001:db8::1'", "tipos": []},
+    {"descricao": "marcadores escritos no código", "linha": "esperado = 'CPF [CPF] e x[IP]'", "tipos": []}
+  ]
+}

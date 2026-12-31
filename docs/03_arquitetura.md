@@ -58,6 +58,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0015. Palavras de contexto, velocidade e guard](decisoes/0015-ajustes-da-0-4.md)
 - [0016. Identificadores longos](decisoes/0016-identificadores-longos.md)
 - [0017. Desligar IP, CEP e placa](decisoes/0017-desligar-tipos.md)
+- [0018. Guard em C#](decisoes/0018-guard-em-csharp.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

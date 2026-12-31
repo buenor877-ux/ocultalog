@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\OcultaLog\OcultaLog.csproj" />
     <ProjectReference Include="..\..\src\OcultaLog.Serilog\OcultaLog.Serilog.csproj" />
+    <ProjectReference Include="..\..\src\OcultaLog.Guard\OcultaLog.Guard.csproj" />
   </ItemGroup>
 
   <!-- Os mesmos arquivos de casos que o Python usa (pasta casos/ na raiz do repositório). -->

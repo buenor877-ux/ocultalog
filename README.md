@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão 0.5.0.** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão 0.6.0.** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell
@@ -50,13 +50,15 @@ Exemplo completo: [`csharp/exemplos/Cadastro`](csharp/exemplos/Cadastro/Program.
 ### ocultalog-guard: barrar dado pessoal no código
 Procura CPF, CNPJ, e-mail, telefone, chave Pix, CEP, placa e IP público **escritos nos arquivos** (por exemplo, um CPF de verdade colado em um teste) e barra o commit. Funciona em qualquer projeto, de qualquer linguagem.
 
+Instale pelo Python (`py -m pip install ocultalog`) ou pelo .NET (`dotnet tool install --global OcultaLog.Guard`). O comando é o mesmo:
+
 ```powershell
 ocultalog-guard                    # confere todos os arquivos do Git
 ocultalog-guard --staged           # confere só o que vai para o commit
 ocultalog-guard --instalar-hook    # cria o pre-commit do Git
 ```
 
-O valor achado nunca é mostrado, só `arquivo:linha: TIPO`. Para dado de mentira: escreva `ocultalog-guard: ok` em um comentário da linha, ou liste o arquivo em `.ocultalog-guard`. Veja o [ADR 0010](docs/decisoes/0010-priva-guard.md).
+O valor achado nunca é mostrado, só `arquivo:linha: TIPO`. Para dado de mentira: escreva `ocultalog-guard: ok` em um comentário da linha, ou liste o arquivo em `.ocultalog-guard`. Veja o [ADR 0010](docs/decisoes/0010-priva-guard.md) e o [ADR 0018](docs/decisoes/0018-guard-em-csharp.md).
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.

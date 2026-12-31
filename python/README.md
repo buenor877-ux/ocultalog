@@ -79,7 +79,7 @@ py -c "import secrets; print(secrets.token_hex(32))"
 ```
 
 ## ocultalog-guard: barrar dado pessoal no código
-O pacote também traz um comando que procura CPF, CNPJ, e-mail, telefone, chave Pix, CEP, placa e IP público **escritos nos arquivos** de um repositório Git e barra o commit.
+Quem usa só C# pode instalar o mesmo comando com `dotnet tool install --global OcultaLog.Guard`. O pacote também traz um comando que procura CPF, CNPJ, e-mail, telefone, chave Pix, CEP, placa e IP público **escritos nos arquivos** de um repositório Git e barra o commit.
 
 ```powershell
 ocultalog-guard                    # confere todos os arquivos do Git

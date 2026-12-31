@@ -12,7 +12,8 @@ Em 31/12/2026, o `contar_log.py` rodou no maior log do Docker Desktop do computa
 | Linhas com `@` que sobraram | 5, nenhuma era e-mail |
 
 ## O que mudou
-- Corrigido o `NUMERO` dentro de identificadores (ADR 0016).
+- Corrigido o `NUMERO` dentro de identificadores (ADR 0016). No mesmo log, as linhas alteradas caíram de 60 para 28.
+- Publicada a 0.4.1 no PyPI e no NuGet em 31/12/2026; instalação conferida nas duas linguagens.
 
 ## Limites do teste
 - É o log de um programa, provavelmente sem dados de clientes: não mostra o que escapa.

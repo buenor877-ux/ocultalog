@@ -119,7 +119,7 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 ## Versão 0.4.1. Identificadores longos
 - [x] Não procurar CPF dentro de identificadores (ADR 0016)
-- [ ] Publicar no PyPI e no NuGet
+- [x] Publicar no PyPI e no NuGet (0.4.1, em 31/12/2026)
 
 **Pronto quando:** os casos de `casos/geral.json` passam nas duas linguagens e a 0.4.1 está publicada.
 

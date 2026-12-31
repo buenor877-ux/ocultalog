@@ -125,7 +125,7 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 ## Versão 0.5.0. Desligar IP, CEP e placa
 - [x] Liberar `ip`, `cep` ou `placa` desliga a busca no texto inteiro (ADR 0017)
-- [ ] Publicar no PyPI e no NuGet
+- [x] Publicar no PyPI e no NuGet (0.5.0, em 31/12/2026)
 
 **Pronto quando:** os casos `liberar` de `casos/dados_0_4.json` passam nas duas linguagens e a 0.5.0 está publicada.
 

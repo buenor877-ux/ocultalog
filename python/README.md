@@ -64,6 +64,13 @@ Para marcar outro campo ou liberar um destes:
 proteger(ocultar_campos=("cliente",), liberar_campos=("conta", "numero_pedido"))
 ```
 
+### Desligar IP, CEP ou placa
+Liberar `ip`, `cep` ou `placa` mantém esse tipo visível em **qualquer lugar** do texto, não só no campo. Os outros dados continuam ocultados.
+
+```python
+proteger(liberar_campos=("ip",))  # útil para investigar erros de rede
+```
+
 ## Código estável (opcional)
 Com a variável de ambiente `OCULTALOG_CHAVE` (32 caracteres ou mais), o mesmo dado vira sempre o mesmo código, como `[CPF:48a522a8]`. Sem ela, sai só `[CPF]`. A chave é um segredo: quem a tem consegue testar CPFs e descobrir qual gerou cada código.
 

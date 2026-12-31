@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Versão 0.4.1.** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
+> **Versão 0.5.0.** O pacote Python está no [PyPI](https://pypi.org/project/ocultalog/); o C# está no NuGet: [`OcultaLog`](https://www.nuget.org/packages/OcultaLog) e [`OcultaLog.Serilog`](https://www.nuget.org/packages/OcultaLog.Serilog). Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
 ```powershell

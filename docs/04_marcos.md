@@ -110,6 +110,13 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 **Pronto quando:** Python e C# passam nos casos de `casos/dados_0_4.json` e a 0.4.0 está publicada.
 
+## Teste com uso real
+- [x] Roteiro ([05_roteiro_de_teste.md](05_roteiro_de_teste.md)) e contador `python/medicao/contar_log.py`
+- [ ] Uma pessoa instalar seguindo só o README
+- [ ] Rodar o contador em um log de verdade
+
+**Pronto quando:** os dois testes foram feitos e os problemas achados estão na tabela abaixo.
+
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
 

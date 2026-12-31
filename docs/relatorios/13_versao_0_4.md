@@ -26,8 +26,12 @@
 
 Linhas da amostra alteradas: 5 de 40. Eram 4: a nova é `Endereço IP bloqueado: 203.0.113.10`, que agora é ocultada de propósito. A amostra foi escrita para este projeto e não prevê a taxa em um sistema real.
 
+## Publicação (29/12/2026)
+- 0.4.0 no PyPI e no NuGet (`OcultaLog` e `OcultaLog.Serilog`), já com as ações atualizadas.
+- Instalação em ambiente limpo conferida nas duas linguagens: Pix, CEP, placa, IP e CPF saem ocultados.
+
 ## O que falta
-- Publicar a 0.4.0 no PyPI e no NuGet.
+- Nada desta versão. Os limites continuam no README.
 
 ## Quem fez o quê
 - Claude escreveu o código, os testes e os textos.

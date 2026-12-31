@@ -5,10 +5,13 @@ namespace OcultaLog;
 /// <summary>Procura e oculta CPF em um texto (RF01 e RF02).</summary>
 public static class Cpf
 {
-    // CPF com pontos e traço, 11 números seguidos, ou 11 números separados por espaços.
+    // 32 ou mais caracteres de 0 a 9 e a a f: identificador de contêiner, de commit etc.
+    // É casado primeiro e devolvido como está, para nenhum pedaço dele virar CPF (ADR 0016).
+    // Depois: CPF com pontos e traço, 11 números seguidos, ou 11 separados por espaços.
     // (?<!\d) e (?!\d): não pode haver outro número colado antes ou depois.
     private static readonly Regex Procura = new(
-        @"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11}|\d{3} \d{3} \d{3} \d{2})(?!\d)",
+        @"(?<![0-9A-Fa-f])(?<identificador>[0-9A-Fa-f]{32,})"
+        + @"|(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11}|\d{3} \d{3} \d{3} \d{2})(?!\d)",
         RegexOptions.CultureInvariant, Tempo.Limite);
 
     /// <summary>Calcula o dígito verificador, dados os 9 ou 10 primeiros números.</summary>
@@ -50,6 +53,11 @@ public static class Cpf
         Procura.Replace(texto, achado =>
         {
             string trecho = achado.Value;
+            if (achado.Groups["identificador"].Success)
+            {
+                return trecho;
+            }
+
             string numeros = trecho.Replace(".", "").Replace("-", "").Replace(" ", "");
 
             // Com pontos e traço é sempre [CPF], mesmo com o dígito errado (ADR 0002).

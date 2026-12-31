@@ -56,6 +56,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0013. Segurança da publicação](decisoes/0013-seguranca-da-publicacao.md)
 - [0014. Chave Pix, CEP, placa e IP](decisoes/0014-pix-cep-placa-ip.md)
 - [0015. Palavras de contexto, velocidade e guard](decisoes/0015-ajustes-da-0-4.md)
+- [0016. Identificadores longos](decisoes/0016-identificadores-longos.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

@@ -113,9 +113,15 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 ## Teste com uso real
 - [x] Roteiro ([05_roteiro_de_teste.md](05_roteiro_de_teste.md)) e contador `python/medicao/contar_log.py`
 - [ ] Uma pessoa instalar seguindo só o README
-- [ ] Rodar o contador em um log de verdade
+- [x] Rodar o contador em um log de verdade (log do Docker Desktop, 4.947 linhas; relatório 14)
 
 **Pronto quando:** os dois testes foram feitos e os problemas achados estão na tabela abaixo.
+
+## Versão 0.4.1. Identificadores longos
+- [x] Não procurar CPF dentro de identificadores (ADR 0016)
+- [ ] Publicar no PyPI e no NuGet
+
+**Pronto quando:** os casos de `casos/geral.json` passam nas duas linguagens e a 0.4.1 está publicada.
 
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
@@ -159,3 +165,5 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | 0.2.0 | Parte das ações do GitHub usava etiqueta móvel (`@v5`), inclusive na publicação | **Resolvido na 0.3.0** (ADR 0013) |
 | 0.3.0 | CodeQL aponta exposição de dado pessoal no exemplo em C#, porque não sabe que o formatador oculta antes de gravar | Marcado como falso positivo no GitHub; saída do exemplo conferida |
 | 0.3.0 | O SonarCloud pula os PRs do Dependabot (sem token): a cobertura só é conferida depois do merge | Aceito: CI e CodeQL rodam no PR |
+| 0.4.0 (teste real) | 11 números no meio de um identificador de contêiner viravam `[NUMERO]` ou `[CPF]` | **Resolvido na 0.4.1** (ADR 0016) |
+| 0.4.0 (teste real) | IP público de servidor é ocultado, e não há como desligar isso para um IP solto no texto | Sem versão definida |

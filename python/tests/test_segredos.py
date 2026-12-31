@@ -37,6 +37,7 @@ def test_alarme_falso(caso):
         "12345-",
         "ABC1D23 ",
         "12ABC34501DE99 ",
+        "a12345678901",
     ],
     ids=repr,
 )

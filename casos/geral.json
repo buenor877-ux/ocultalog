@@ -1,6 +1,8 @@
 {
   "sobre": "Casos do núcleo inteiro: vários dados na mesma frase e textos comuns que não podem ser ocultados (alarme falso).",
   "varios_dados": [
+    {"descricao": "sequência curta com letras continua oculta", "entrada": "id ab12345678909cd", "esperado": "id ab[CPF]cd"},
+    {"descricao": "CPF colado em uma palavra continua oculto", "entrada": "CPF12345678909 recebido", "esperado": "CPF[CPF] recebido"},
     {
       "descricao": "CPF que parece começo de e-mail: o e-mail inteiro some",
       "entrada": "Contato 12345678909@exemplo.com",
@@ -28,6 +30,8 @@
     }
   ],
   "alarme_falso": [
+    {"descricao": "CPF válido por acaso no meio de um identificador", "entrada": "commit abcdefabcd12345678909fedcbafedcbafe publicado"},
+    {"descricao": "11 números no meio de um identificador de contêiner", "entrada": "GET /containers/ab12cd34ef98765432109fedcba0123456789abc/json"},
     {"descricao": "texto comum", "entrada": "Usuário entrou no sistema"},
     {"descricao": "data e hora", "entrada": "Data 14/12/2026 às 12:30"},
     {"descricao": "dinheiro", "entrada": "Total R$ 1.234,56"},

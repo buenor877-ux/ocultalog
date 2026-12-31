@@ -129,6 +129,12 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 
 **Pronto quando:** os casos `liberar` de `casos/dados_0_4.json` passam nas duas linguagens e a 0.5.0 está publicada.
 
+## Versão 0.6.0. Guard para quem usa C#
+- [x] Ferramenta .NET `OcultaLog.Guard`, com os mesmos casos do guard em Python (ADR 0018)
+- [ ] Publicar no PyPI e no NuGet
+
+**Pronto quando:** `casos/guard.json` passa nas duas linguagens e `dotnet tool install` instala o pacote publicado.
+
 ## Problemas conhecidos
 Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
 
@@ -150,7 +156,7 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 9 (ADR 0010) | O guard só confere arquivos de texto, linha por linha: dado dividido em duas linhas, escrito por extenso ou dentro de arquivo binário/zip não é achado | Limite no README |
 | Marco 9 (ADR 0010) | O guard não olha o histórico do Git: um CPF já commitado antes continua lá | Limite no README; para o passado, usar outra ferramenta |
 | Marco 9 (ADR 0010) | O próprio Priva precisa listar suas pastas de exemplo em `.priva-guard`, então o guard confere pouco do repositório | Aceito: o dado aqui é de mentira |
-| Marco 9 (ADR 0010) | O guard em C# não existe; ele confere qualquer arquivo, mas só se instala pelo pacote Python | Rever junto com o NuGet |
+| Marco 9 (ADR 0010) | O guard em C# não existe; ele confere qualquer arquivo, mas só se instala pelo pacote Python | **Resolvido na 0.6.0** (ADR 0018) |
 | Publicação | Publicar no PyPI com token pelo terminal falhou várias vezes | **Resolvido:** workflow `publicar.yml`, sem token |
 | Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador | Publicado assim; limite no README do pacote |
 | Marco 8 | Expressões regulares do C# sem tempo limite (achado pelo SonarCloud) | **Resolvido:** limite de 2 segundos (ADR 0009) |

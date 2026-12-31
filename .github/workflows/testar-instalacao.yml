@@ -57,4 +57,6 @@ jobs:
           dotnet add package OcultaLog.Serilog
           dotnet add package Serilog.Sinks.File
           dotnet run
+          dotnet tool install OcultaLog.Guard --tool-path ../ferramentas
+          ../ferramentas/ocultalog-guard --help
           echo "C# em $RUNNER_OS: $(( $(date +%s) - inicio )) segundos" >> "$GITHUB_STEP_SUMMARY"

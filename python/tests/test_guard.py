@@ -2,6 +2,7 @@ import subprocess
 import sys
 
 import pytest
+from casos import carregar, descricao
 
 from ocultalog import guard
 from ocultalog.guard import (
@@ -239,3 +240,8 @@ def test_executar_como_modulo(tmp_path):
 )
 def test_tipos_novos_e_marcadores(linha, tipos):
     assert tipos_na_linha(linha) == tipos
+
+
+@pytest.mark.parametrize("caso", carregar("guard")["linhas"], ids=descricao)
+def test_casos_compartilhados_com_o_csharp(caso):
+    assert tipos_na_linha(caso["linha"]) == caso["tipos"]

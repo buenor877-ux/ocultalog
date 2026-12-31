@@ -90,6 +90,7 @@ Para aceitar um dado de mentira, escreva `ocultalog-guard: ok` em um comentário
 - Um dígito colado antes ou depois de um CPF faz o número ser tratado como outro, maior, e ele não é ocultado.
 - Chave Pix sem a palavra antes, e placa antiga sem a palavra antes, **não** são ocultadas.
 - Um número de 5 e 3 algarismos com traço é tratado como CEP, mesmo que seja outra coisa. Um número de versão com quatro partes pode ser tratado como IP se não vier depois de `versão`, `version`, `release` ou `build`.
+- Dentro de 32 ou mais caracteres seguidos de `0` a `9` e `a` a `f` (identificador de contêiner, de commit) não se procura CPF.
 - Um número qualquer de 15 ou 16 algarismos pode, por acaso, passar na conta de cartão e ser ocultado.
 - Oculta a mais de propósito: `nome: relatorio.csv` e qualquer 11 números seguidos também somem.
 - CNPJ com letras e dígito errado, e telefone fixo sem DDD, só são ocultados com a palavra antes (`cnpj`, `telefone`, `tel`, `fone`, `celular`, `phone`).

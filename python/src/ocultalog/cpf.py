@@ -11,10 +11,15 @@ ONZE_NUMEROS = r"\d{11}"
 # 11 números separados por espaços: 123 456 789 09
 ONZE_NUMEROS_COM_ESPACOS = r"\d{3} \d{3} \d{3} \d{2}"
 
+# 32 ou mais caracteres de 0 a 9 e a a f: identificador de contêiner, de commit etc.
+# É casado primeiro e devolvido como está, para nenhum pedaço dele virar CPF (ADR 0016).
+IDENTIFICADOR = r"(?<![0-9A-Fa-f])(?P<identificador>[0-9A-Fa-f]{32,})"
+
 # (?<!\d) e (?!\d): não pode haver outro número colado antes ou depois,
 # para não cortar um pedaço de um número maior.
 PROCURA_CPF = re.compile(
-    rf"(?<!\d)(?:{CPF_COM_PONTOS}|{ONZE_NUMEROS}|{ONZE_NUMEROS_COM_ESPACOS})(?!\d)"
+    rf"{IDENTIFICADOR}"
+    rf"|(?<!\d)(?:{CPF_COM_PONTOS}|{ONZE_NUMEROS}|{ONZE_NUMEROS_COM_ESPACOS})(?!\d)"
 )
 
 
@@ -59,6 +64,8 @@ def ocultar_cpf(texto: str, chave: str | None = None) -> str:
 
     def trocar(encontrado: re.Match[str]) -> str:
         trecho = encontrado.group(0)
+        if encontrado["identificador"]:
+            return trecho
 
         # Com pontos e traço é sempre [CPF], mesmo com o dígito errado (ADR 0002).
         numeros = trecho.replace(".", "").replace("-", "").replace(" ", "")

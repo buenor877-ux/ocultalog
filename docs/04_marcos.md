@@ -106,7 +106,7 @@ Não muda o que a biblioteca oculta, então os pacotes continuam na 0.2.0.
 - [x] Detectar os quatro dados em Python e C# (ADR 0014)
 - [x] Medir alarmes falsos e tempo
 - [x] Aceitar mais palavras antes de Pix e placa, pular buscas sem chance e incluir os quatro dados no guard (ADR 0015)
-- [ ] Publicar no PyPI e no NuGet
+- [x] Publicar no PyPI e no NuGet (0.4.0, em 29/12/2026)
 
 **Pronto quando:** Python e C# passam nos casos de `casos/dados_0_4.json` e a 0.4.0 está publicada.
 
